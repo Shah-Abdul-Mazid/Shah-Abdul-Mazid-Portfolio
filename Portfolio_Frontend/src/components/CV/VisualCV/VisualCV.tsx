@@ -92,9 +92,9 @@ export const VisualCV: React.FC = () => {
     const leftProjects = useMemo(() => projects.slice(0, 1), [projects]);
     const rightProjects = useMemo(() => projects.slice(1), [projects]);
 
-    /* Split detailed certifications on Page 3: 11 in Left Column, 5 in Right Column (matching PDF) */
-    const leftCerts = useMemo(() => detailedCertifications.slice(0, 11), [detailedCertifications]);
-    const rightCerts = useMemo(() => detailedCertifications.slice(11), [detailedCertifications]);
+    /* Split detailed certifications on Page 3: 10 in Left Column, 6 in Right Column (matching Overleaf) */
+    const leftCerts = useMemo(() => detailedCertifications.slice(0, 10), [detailedCertifications]);
+    const rightCerts = useMemo(() => detailedCertifications.slice(10), [detailedCertifications]);
 
     /* Helper to bold author's own name */
     const renderAuthors = (authorsStr: string) => {
@@ -148,7 +148,14 @@ export const VisualCV: React.FC = () => {
     const renderCertItem = (cert: (typeof detailedCertifications)[number], key: number) => (
         <li key={key} className="v2-cert-item">
             <b>{cert.title}</b> ({cert.issuer}, {cert.date};{' '}
-            <code className="v2-cert-id">{cert.credentialId}</code>) — {cert.description}
+            <code className="v2-cert-id">{cert.credentialId}</code>)
+            {cert.highlights && cert.highlights.length > 0 && (
+                <ul className="v2-cert-sub-ul">
+                    {cert.highlights.map((hl, idx) => (
+                        <li key={idx}>{hl}</li>
+                    ))}
+                </ul>
+            )}
         </li>
     );
 
@@ -392,7 +399,7 @@ export const VisualCV: React.FC = () => {
                         {/* Selected Projects Continuation (Remaining 4) */}
                         <div className="v2-sec-block">
                             {rightProjects.map((proj, i) =>
-                                renderProjectCard(proj, i, i === 0 ? { marginTop: '0.5mm' } : undefined)
+                                renderProjectCard(proj, i)
                             )}
                         </div>
 

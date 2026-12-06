@@ -54,6 +54,7 @@ export interface CVDetailedCertification {
     date: string;
     credentialId: string;
     description: string;
+    highlights: string[];
 }
 
 export interface CVCompetitionItem {
@@ -337,6 +338,10 @@ export const cvData: CVData = {
             date: "2026",
             credentialId: "3KU5TQJHFBO2",
             description: "8 courses: prompt engineering, research, data analysis, vibe coding, app building & deployment.",
+            highlights: [
+                "AI Fundamentals; AI for Brainstorming & Planning; AI for Research & Insights; AI for Writing & Communicating",
+                "AI for Content Creation; AI for Data Analysis; AI for App Building; AI for App Deployment",
+            ],
         },
         {
             title: "IBM AI Engineering",
@@ -344,6 +349,10 @@ export const cvData: CVData = {
             date: "May 2026",
             credentialId: "CRH40FK3BKPQ",
             description: "13 courses: ML, Keras/TensorFlow/PyTorch deep learning, Transformers, LLM fine-tuning, RAG & LangChain agents.",
+            highlights: [
+                "ML with Python; Deep Learning & Neural Networks (Keras, TensorFlow, PyTorch); Deep Learning Capstone",
+                "GenAI & LLMs; Foundational Models for NLP; Transformers & Fine-Tuning LLMs; RAG & LangChain Agents",
+            ],
         },
         {
             title: "IBM Data Science Professional Certificate (V3)",
@@ -351,6 +360,10 @@ export const cvData: CVData = {
             date: "May 2026",
             credentialId: "CJ6JB12049ER",
             description: "12 courses: Python, SQL, data analysis/visualization, ML, capstone & GenAI.",
+            highlights: [
+                "Data Science Intro, Tools & Methodology; Python for Data Science & AI; Databases & SQL",
+                "Data Analysis & Visualization; ML with Python; Applied Data Science Capstone; GenAI Career Prep",
+            ],
         },
         {
             title: "IBM RAG and Agentic AI",
@@ -358,6 +371,10 @@ export const cvData: CVData = {
             date: "May 2026",
             credentialId: "TC68B12KZMGK",
             description: "10 courses: GenAI & RAG apps, vector DBs, multimodal GenAI, MCP & LangGraph/CrewAI/AutoGen agents.",
+            highlights: [
+                "GenAI & RAG Apps; Vector Databases & Advanced Retrievers; Multimodal GenAI Apps",
+                "AI Agents Fundamentals; LangChain, LangGraph, CrewAI, AutoGen & BeeAI; MCP Agents; Capstone",
+            ],
         },
         {
             title: "IBM AI Developer",
@@ -365,6 +382,10 @@ export const cvData: CVData = {
             date: "May 2026",
             credentialId: "EK2UWJK3XJTE",
             description: "10 courses: software engineering, Python, Flask, web basics, prompt engineering & GenAI apps.",
+            highlights: [
+                "Software Engineering Intro; AI & GenAI Intro; Prompt Engineering Basics; HTML, CSS & JS",
+                "Python for Data Science & AI; Flask AI Apps; GenAI Python Apps; Developer Career & Interview Prep",
+            ],
         },
         {
             title: "IBM Deep Learning with PyTorch, Keras and Tensorflow",
@@ -372,6 +393,10 @@ export const cvData: CVData = {
             date: "May 2026",
             credentialId: "TENLZY3OX867",
             description: "5 courses: neural networks, CNNs, GANs & capstone across Keras, TensorFlow & PyTorch.",
+            highlights: [
+                "Intro to Deep Learning & Neural Networks (Keras & PyTorch); Deep Learning (Keras, TensorFlow & PyTorch)",
+                "AI Capstone Project with Deep Learning",
+            ],
         },
         {
             title: "IBM Machine Learning",
@@ -379,6 +404,10 @@ export const cvData: CVData = {
             date: "May 2026",
             credentialId: "FH70V3MBDOKA",
             description: "6 courses: EDA, supervised regression/classification, unsupervised learning, RL, DL & capstone.",
+            highlights: [
+                "Exploratory Data Analysis; Supervised ML (Regression & Classification); Unsupervised ML",
+                "Deep Learning & Reinforcement Learning; Machine Learning Capstone",
+            ],
         },
         {
             title: "AWS Generative AI and AI Agents with Amazon Bedrock",
@@ -386,6 +415,10 @@ export const cvData: CVData = {
             date: "May 2026",
             credentialId: "IEBJJK8W4GA0",
             description: "3 courses: AWS GenAI basics, Amazon Bedrock apps & agent customization/automation.",
+            highlights: [
+                "Getting Started with AWS GenAI for Developers; GenAI Applications with Amazon Bedrock",
+                "Amazon Bedrock Customization, Optimization & Automation",
+            ],
         },
         {
             title: "DeepLearning.AI TensorFlow Developer",
@@ -393,6 +426,10 @@ export const cvData: CVData = {
             date: "May 2026",
             credentialId: "QBAPQLI938QW",
             description: "4 courses: TensorFlow intro, CNNs, NLP & time series forecasting.",
+            highlights: [
+                "Intro to TensorFlow for AI, ML & DL; CNNs in TensorFlow",
+                "Natural Language Processing in TensorFlow; Sequences, Time Series & Prediction",
+            ],
         },
         {
             title: "DeepLearning.AI Data Engineering",
@@ -400,6 +437,10 @@ export const cvData: CVData = {
             date: "2026",
             credentialId: "MOHN5RMGP99D",
             description: "4 courses: data engineering intro, ingestion pipelines, storage/queries & data modeling/serving.",
+            highlights: [
+                "Intro to Data Engineering; Source Systems, Data Ingestion & Pipelines",
+                "Data Storage & Queries; Data Modeling, Transformation & Serving",
+            ],
         },
         {
             title: "Microsoft AI & ML Engineering",
@@ -407,6 +448,10 @@ export const cvData: CVData = {
             date: "2026",
             credentialId: "BY0I1QB14V0Q",
             description: "5 courses: AI/ML foundations & algorithms, troubleshooting agents, Azure ML & capstone.",
+            highlights: [
+                "Foundations of AI & ML; AI/ML Algorithms & Techniques; Building Intelligent Troubleshooting Agents",
+                "Microsoft Azure for AI & ML; Advanced AI/ML Techniques & Capstone",
+            ],
         },
         {
             title: "Microsoft Azure Data Scientist Associate (DP-100) Exam Prep",
@@ -414,6 +459,10 @@ export const cvData: CVData = {
             date: "2026",
             credentialId: "IMA89TK87FLE",
             description: "5 courses: Azure ML models/workspaces, MLOps pipelines, Azure Databricks & DP-100 prep.",
+            highlights: [
+                "Create ML Models in Azure; Azure ML for Data Scientists; Build & Operate ML Solutions with Azure",
+                "Data Science with Azure Databricks; Prepare for DP-100 Exam",
+            ],
         },
         {
             title: "CertNexus Certified Data Science Practitioner (CDSP)",
@@ -421,6 +470,10 @@ export const cvData: CVData = {
             date: "2026",
             credentialId: "GVQQ9VG3UVN6",
             description: "5 courses: problem framing, ETL, data analysis, ML training & project finalization.",
+            highlights: [
+                "Address Business Issues with Data Science; ETL; Analyze Data",
+                "Train ML Models; Finalize a Data Science Project",
+            ],
         },
         {
             title: "Data Science Foundations",
@@ -428,6 +481,10 @@ export const cvData: CVData = {
             date: "2026",
             credentialId: "MDA6GAQG73OZ",
             description: "8 courses: data science fundamentals, Python, statistics/clustering, algorithms & capstone.",
+            highlights: [
+                "Data Science Profession & Intro; Tools; Problems, Algorithms & Flowcharts; Python for Data Science & AI",
+                "Statistics & Clustering in Python; Bicycle Rental Capstone; Python Project for Data Science",
+            ],
         },
         {
             title: "RAG for Generative AI Applications",
@@ -435,6 +492,9 @@ export const cvData: CVData = {
             date: "2026",
             credentialId: "42VGENM9PAIW",
             description: "4 courses: GenAI & RAG apps, vector databases & advanced retrievers.",
+            highlights: [
+                "GenAI Apps Intro; RAG Apps Intro; Vector Databases for RAG; Advanced RAG with Vector DBs & Retrievers",
+            ],
         },
         {
             title: "Building AI Agents and Agentic Workflows",
@@ -442,6 +502,10 @@ export const cvData: CVData = {
             date: "May 2026",
             credentialId: "XS7OUKLSLYDK",
             description: "3 courses: AI agent fundamentals, LangChain/LangGraph & CrewAI/AutoGen/BeeAI workflows.",
+            highlights: [
+                "Fundamentals of Building AI Agents; Agentic AI with LangChain & LangGraph",
+                "Agentic AI with LangGraph, CrewAI, AutoGen & BeeAI",
+            ],
         },
     ],
     competitions: [
