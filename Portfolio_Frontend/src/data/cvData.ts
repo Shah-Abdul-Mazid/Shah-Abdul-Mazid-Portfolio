@@ -1,4 +1,4 @@
-﻿﻿﻿﻿export interface CVSkillCategory {
+﻿export interface CVSkillCategory {
     category: string;
     items: string[];
 }
@@ -21,12 +21,22 @@ export interface CVExperienceItem {
     points: string[];
 }
 
+export interface CVMembershipItem {
+    title: string;
+    organization: string;
+    location: string;
+    period: string;
+    description: string;
+}
+
 export interface CVProjectItem {
     title: string;
     subtitle: string;
     description: string;
     points: string[];
     tech: string[];
+    githubUrl?: string;
+    liveUrl?: string;
 }
 
 export interface CVPublicationItem {
@@ -38,10 +48,26 @@ export interface CVPublicationItem {
     url?: string;
 }
 
+export interface CVDetailedCertification {
+    title: string;
+    issuer: string;
+    date: string;
+    credentialId: string;
+    description: string;
+}
+
 export interface CVCompetitionItem {
     title: string;
     organizer: string;
     year: string;
+}
+
+export interface CVReferenceItem {
+    label: string;
+    name: string;
+    affiliation: string;
+    role?: string;
+    email: string;
 }
 
 export interface CVProfileItem {
@@ -53,6 +79,11 @@ export interface CVProfileItem {
 export interface CVHighlightItem {
     title: string;
     description: string;
+}
+
+export interface CVAchievementItem {
+    label?: string;
+    text: string;
 }
 
 export interface CVData {
@@ -77,13 +108,17 @@ export interface CVData {
     languages: { name: string; proficiency: string }[];
     toolsAndPlatforms: CVSkillCategory[];
     achievements: string[];
+    keyAchievements: CVAchievementItem[];
     highlights: CVHighlightItem[];
     researchInterests: string[];
     careerFocus: string[];
     experience: CVExperienceItem[];
+    memberships: CVMembershipItem[];
     publications: CVPublicationItem[];
     certifications: string[];
+    detailedCertifications: CVDetailedCertification[];
     competitions: CVCompetitionItem[];
+    references: CVReferenceItem[];
     projects: CVProjectItem[];
     profiles: CVProfileItem[];
 }
@@ -157,14 +192,36 @@ export const cvData: CVData = {
         { category: "APIs & Integrations", items: ["OpenAI API", "Google Maps", "Stripe", "Google Sheets", "Anthropic API"] },
     ],
     achievements: [
-        "Published 2 research papers in agricultural AI and medical imaging (ICCIT 2025, Springer ICIDA 2026)",
-        "Built enterprise RAG platform processing 10,000+ documents with 95%+ accuracy",
-        "Developed traffic detection system for real-world Bangladesh traffic conditions",
-        "Designed multi-agent AI system handling complex enterprise workflows",
-        "17+ IBM and AWS certifications in AI/ML specializations",
+        "Published 2 papers in agricultural AI and medical imaging (IEEE ICCIT 2025, Springer ICIDA 2026).",
+        "Built an enterprise RAG platform processing 10,000+ documents with 95%+ accuracy, alongside multi-agent workflow systems.",
+        "Developed a real-world vehicle detection system for Bangladesh traffic conditions and medical imaging models.",
+        "Delivered production ML/AI systems with backend APIs and n8n workflows connecting AI models, APIs, and external services.",
+        "Earned 17+ IBM and AWS certifications across AI/ML specializations.",
+    ],
+    keyAchievements: [
+        {
+            label: "Research",
+            text: "Published 2 papers in agricultural AI and medical imaging (IEEE ICCIT 2025, Springer ICIDA 2026).",
+        },
+        {
+            label: "RAG & Multi-Agent AI",
+            text: "Built an enterprise RAG platform processing 10,000+ documents with 95%+ accuracy, alongside multi-agent workflow systems.",
+        },
+        {
+            label: "Computer Vision",
+            text: "Developed a real-world vehicle detection system for Bangladesh traffic conditions and medical imaging models.",
+        },
+        {
+            label: "End-to-End & Automation",
+            text: "Delivered production ML/AI systems with backend APIs and n8n workflows connecting AI models, APIs, and external services.",
+        },
+        {
+            label: "Certifications",
+            text: "Earned 17+ IBM and AWS certifications across AI/ML specializations.",
+        },
     ],
     highlights: [
-        { title: "Published Research", description: "2 publications in agricultural AI and medical imaging, including ICCIT 2025 and Springer ICIDA 2026." },
+        { title: "Published Research", description: "2 publications in agricultural AI and medical imaging, including IEEE ICCIT 2025 and Springer ICIDA 2026." },
         { title: "Generative AI & RAG", description: "Built enterprise document Q&A, retrieval-augmented, and multi-agent AI systems." },
         { title: "End-to-End AI", description: "Developed ML systems spanning model development, backend integration, and production deployment." },
         { title: "AI Automation", description: "Built n8n-based workflows integrating AI models, APIs, and external services." },
@@ -199,26 +256,14 @@ export const cvData: CVData = {
                 "Build and integrate RESTful APIs and third-party services using Node.js, Express.js, and backend technologies.",
                 "Work with relational and NoSQL databases, including MySQL and MongoDB, for application data management.",
                 "Perform application debugging, testing, and optimization to improve functionality, reliability, and performance.",
-                "Collaborate with senior developers, UI/UX designers, and project teams while following Git/GitHub version control and modern software development practices."
-            ],
-        },
-        {
-            role: "Associate Member (A-31537) • Valid through 2028",
-            company: "Institution of Engineers, Bangladesh (IEB)",
-            location: "Ramna, Dhaka, Bangladesh",
-            period: "2026 – Present",
-            points: [
-                "Accredited Associate Member of the apex national engineering body in Bangladesh (Membership No. A-31537, valid through 2028).",
-                "Entitled to use the professional title \"Engr. Shah Abdul Mazid\" in accordance with IEB bylaws and standards.",
-                "Committed to upholding engineering ethics, technical excellence, and professional conduct in Computer Science & Engineering.",
-                "Authorized to endorse and certify engineering documents and technical designs within accredited scope.",
+                "Collaborate with senior developers, UI/UX designers, and project teams while following Git/GitHub version control and modern software development practices.",
             ],
         },
         {
             role: "AI Engineer",
             company: "Neuroxyte",
             location: "Narayanganj, Dhaka Division, Bangladesh",
-            period: "July 2026 â€“ Current",
+            period: "Aug 2026 – Present",
             points: [
                 "Develop and deploy AI solutions using Generative AI, LLMs, RAG, and intelligent automation.",
                 "Build AI applications and scalable backend services using Python and FastAPI.",
@@ -230,7 +275,7 @@ export const cvData: CVData = {
             role: "AI Engineer",
             company: "Softvence Agency",
             location: "Dhaka, Bangladesh",
-            period: "Feb 2026 â€“ July 2026",
+            period: "Feb 2026 – Jul 2026",
             points: [
                 "Developed RAG-based chatbots using Large Language Models for intelligent question answering.",
                 "Built FastAPI backend services and integrated AI models and external APIs.",
@@ -239,12 +284,22 @@ export const cvData: CVData = {
             ],
         },
     ],
+    memberships: [
+        {
+            title: "Associate Member (A-31537)",
+            organization: "Institution of Engineers, Bangladesh (IEB)",
+            location: "Ramna, Dhaka",
+            period: "2026 – Present; valid through 2028",
+            description:
+                "Accredited associate member in Computer Science & Engineering; entitled to use the professional title Engr. Shah Abdul Mazid and endorse/certify engineering documents within accredited scope.",
+        },
+    ],
     publications: [
         {
             title: "MangoStack: A Lightweight, Interpretable Ensemble for Real-Time Mango Leaf Disease Diagnosis",
             authors: "Raiyan Gani, Yusuf Salehin, Md. Shakil Bhuiyan, Shah Abdul Mazid, Monisha Bani Nibedita Shuci, Shamim Ripon",
             year: "2025",
-            conference: "2025 28th International Conference on Computer and Information Technology (ICCIT), IEEE, pp. 2235â€“2240.",
+            conference: "2025 28th International Conference on Computer and Information Technology (ICCIT), IEEE, pp. 2235–2240.",
             doi: "10.1109/ICCIT68739.2025.11490181",
             url: "https://doi.org/10.1109/ICCIT68739.2025.11490181",
         },
@@ -252,79 +307,231 @@ export const cvData: CVData = {
             title: "Uncertainty-Aware Chest Pathology Detection with Vision and Language Transformers",
             authors: "Shah Abdul Mazid, Monisha Bani Nibedita Shuci, Mahia Mehrun Safa, Md. Ashikur Rahman Anik, Md. Omor Faruk Sejan, Khandhakar Shatu Moni, Md. Sazzad Hossain, Md. Adnan Morshed, Ahmed Wasif Reza",
             year: "2026",
-            conference: "Innovations in Data Analytics, Springer Nature, 2026, pp. 397â€“417.",
+            conference: "Innovations in Data Analytics, Springer Nature, 2026, pp. 397–417.",
             doi: "10.1007/978-3-032-27845-6_34",
             url: "https://doi.org/10.1007/978-3-032-27845-6_34",
         },
     ],
     certifications: [
-        "IBM Deep Learning with PyTorch, Keras and TensorFlow",
-        "DeepLearning.AI TensorFlow Developer",
-        "IBM Machine Learning",
-        "IBM RAG and Agentic AI",
-        "Building AI Agents and Agentic Workflows",
-        "IBM AI Developer",
-        "AWS Generative AI and AI Agents with Amazon Bedrock",
-        "IBM AI Engineering",
-        "IBM Data Science",
+        "Google AI Professional Certificate (Google, 2026; 3KU5TQJHFBO2)",
+        "IBM AI Engineering (IBM, May 2026; CRH40FK3BKPQ)",
+        "IBM Data Science Professional Certificate (V3) (IBM, May 2026; CJ6JB12049ER)",
+        "IBM RAG and Agentic AI (IBM, May 2026; TC68B12KZMGK)",
+        "IBM AI Developer (IBM, May 2026; EK2UWJK3XJTE)",
+        "IBM Deep Learning with PyTorch, Keras and Tensorflow (IBM, May 2026; TENLZY3OX867)",
+        "IBM Machine Learning (IBM, May 2026; FH70V3MBDOKA)",
+        "AWS Generative AI and AI Agents with Amazon Bedrock (AWS, May 2026; IEBJJK8W4GA0)",
+        "DeepLearning.AI TensorFlow Developer (DeepLearning.AI, May 2026; QBAPQLI938QW)",
+        "DeepLearning.AI Data Engineering (DeepLearning.AI, 2026; MOHN5RMGP99D)",
+        "Microsoft AI & ML Engineering (Microsoft, 2026; BY0I1QB14V0Q)",
+        "Microsoft Azure Data Scientist Associate (DP-100) Exam Prep (Microsoft, 2026; IMA89TK87FLE)",
+        "CertNexus Certified Data Science Practitioner (CDSP) (CertNexus, 2026; GVQQ9VG3UVN6)",
+        "Data Science Foundations (UoL & IBM, 2026; MDA6GAQG73OZ)",
+        "RAG for Generative AI Applications (IBM, 2026; 42VGENM9PAIW)",
+        "Building AI Agents and Agentic Workflows (IBM, May 2026; XS7OUKLSLYDK)",
+    ],
+    detailedCertifications: [
+        {
+            title: "Google AI Professional Certificate",
+            issuer: "Google",
+            date: "2026",
+            credentialId: "3KU5TQJHFBO2",
+            description: "8 courses: prompt engineering, research, data analysis, vibe coding, app building & deployment.",
+        },
+        {
+            title: "IBM AI Engineering",
+            issuer: "IBM",
+            date: "May 2026",
+            credentialId: "CRH40FK3BKPQ",
+            description: "13 courses: ML, Keras/TensorFlow/PyTorch deep learning, Transformers, LLM fine-tuning, RAG & LangChain agents.",
+        },
+        {
+            title: "IBM Data Science Professional Certificate (V3)",
+            issuer: "IBM",
+            date: "May 2026",
+            credentialId: "CJ6JB12049ER",
+            description: "12 courses: Python, SQL, data analysis/visualization, ML, capstone & GenAI.",
+        },
+        {
+            title: "IBM RAG and Agentic AI",
+            issuer: "IBM",
+            date: "May 2026",
+            credentialId: "TC68B12KZMGK",
+            description: "10 courses: GenAI & RAG apps, vector DBs, multimodal GenAI, MCP & LangGraph/CrewAI/AutoGen agents.",
+        },
+        {
+            title: "IBM AI Developer",
+            issuer: "IBM",
+            date: "May 2026",
+            credentialId: "EK2UWJK3XJTE",
+            description: "10 courses: software engineering, Python, Flask, web basics, prompt engineering & GenAI apps.",
+        },
+        {
+            title: "IBM Deep Learning with PyTorch, Keras and Tensorflow",
+            issuer: "IBM",
+            date: "May 2026",
+            credentialId: "TENLZY3OX867",
+            description: "5 courses: neural networks, CNNs, GANs & capstone across Keras, TensorFlow & PyTorch.",
+        },
+        {
+            title: "IBM Machine Learning",
+            issuer: "IBM",
+            date: "May 2026",
+            credentialId: "FH70V3MBDOKA",
+            description: "6 courses: EDA, supervised regression/classification, unsupervised learning, RL, DL & capstone.",
+        },
+        {
+            title: "AWS Generative AI and AI Agents with Amazon Bedrock",
+            issuer: "AWS",
+            date: "May 2026",
+            credentialId: "IEBJJK8W4GA0",
+            description: "3 courses: AWS GenAI basics, Amazon Bedrock apps & agent customization/automation.",
+        },
+        {
+            title: "DeepLearning.AI TensorFlow Developer",
+            issuer: "DeepLearning.AI",
+            date: "May 2026",
+            credentialId: "QBAPQLI938QW",
+            description: "4 courses: TensorFlow intro, CNNs, NLP & time series forecasting.",
+        },
+        {
+            title: "DeepLearning.AI Data Engineering",
+            issuer: "DeepLearning.AI",
+            date: "2026",
+            credentialId: "MOHN5RMGP99D",
+            description: "4 courses: data engineering intro, ingestion pipelines, storage/queries & data modeling/serving.",
+        },
+        {
+            title: "Microsoft AI & ML Engineering",
+            issuer: "Microsoft",
+            date: "2026",
+            credentialId: "BY0I1QB14V0Q",
+            description: "5 courses: AI/ML foundations & algorithms, troubleshooting agents, Azure ML & capstone.",
+        },
+        {
+            title: "Microsoft Azure Data Scientist Associate (DP-100) Exam Prep",
+            issuer: "Microsoft",
+            date: "2026",
+            credentialId: "IMA89TK87FLE",
+            description: "5 courses: Azure ML models/workspaces, MLOps pipelines, Azure Databricks & DP-100 prep.",
+        },
+        {
+            title: "CertNexus Certified Data Science Practitioner (CDSP)",
+            issuer: "CertNexus",
+            date: "2026",
+            credentialId: "GVQQ9VG3UVN6",
+            description: "5 courses: problem framing, ETL, data analysis, ML training & project finalization.",
+        },
+        {
+            title: "Data Science Foundations",
+            issuer: "UoL & IBM",
+            date: "2026",
+            credentialId: "MDA6GAQG73OZ",
+            description: "8 courses: data science fundamentals, Python, statistics/clustering, algorithms & capstone.",
+        },
+        {
+            title: "RAG for Generative AI Applications",
+            issuer: "IBM",
+            date: "2026",
+            credentialId: "42VGENM9PAIW",
+            description: "4 courses: GenAI & RAG apps, vector databases & advanced retrievers.",
+        },
+        {
+            title: "Building AI Agents and Agentic Workflows",
+            issuer: "IBM",
+            date: "May 2026",
+            credentialId: "XS7OUKLSLYDK",
+            description: "3 courses: AI agent fundamentals, LangChain/LangGraph & CrewAI/AutoGen/BeeAI workflows.",
+        },
     ],
     competitions: [
         { title: "Network War", organizer: "EWU Telecommunication Club", year: "2024" },
         { title: "IT Olympiad", organizer: "CSE FEST, East West University", year: "2024" },
-        { title: "In House Programming Battle", organizer: "EWUCoPC", year: "2022" },
+    ],
+    references: [
+        {
+            label: "Reference 1",
+            name: "Dr. Mohammad Rifat Ahmed Rashid",
+            affiliation: "Associate Professor, East West University",
+            email: "rifat.rashid@ewubd.edu",
+        },
+        {
+            label: "Reference 2",
+            name: "Dr. Raihan Ul Islam",
+            affiliation: "Associate Professor, East West University",
+            email: "raihan.islam@ewubd.edu",
+        },
+        {
+            label: "Reference 3",
+            name: "Dr. Md. Atiqur Rahman",
+            affiliation: "Assistant Professor, East West University",
+            role: "Capstone Project Supervisor",
+            email: "atiqur.rahman@ewubd.edu",
+        },
     ],
     projects: [
         {
             title: "Nexus Intelligence",
             subtitle: "Enterprise Multi-Agent AI Platform",
-            description: "Built a full-stack enterprise AI platform for secure Q&A across private documents, spreadsheets, and web data.",
+            description: "Built a full-stack enterprise AI platform for secure question answering across private documents, spreadsheets, and web data.",
             points: [
                 "Implemented RAG, multi-agent routing, Pinecone retrieval, feedback memory, JWT authentication, and PII detection.",
             ],
             tech: ["FastAPI", "Next.js", "React", "TypeScript", "OpenAI", "Pinecone", "AWS"],
+            githubUrl: "https://github.com/Shah-Abdul-Mazid/Nexus-Enterprise-Intelligence-Platform",
+            liveUrl: "https://nexus-enterprise-intelligence-platform.vercel.app/auth",
         },
         {
-            title: "HR Policies RAG Chatbot",
+            title: "HR Policies RAG Chatbot — AI-Powered Document Q&A",
             subtitle: "AI-Powered Document Q&A",
-            description: "Built a citation-aware chatbot that answers HR policy questions from organizational PDF documents using RAG.",
+            description: "Built a citation-aware RAG chatbot for answering HR policy questions from organizational PDF documents.",
             points: [
-                "Implemented PDF processing, semantic search, vector retrieval, and LLM-based response generation.",
+                "Implemented PDF ingestion, semantic search, vector retrieval, and LLM-based response generation with source-aware answers.",
             ],
             tech: ["Python", "FastAPI", "Streamlit", "Pinecone", "Llama 2", "Sentence Transformers"],
+            githubUrl: "https://github.com/Shah-Abdul-Mazid/HR-Policies-RAG-Chatbot-AI-Powered-Document-Q-A",
+            liveUrl: "https://hr-policies-rag-chatbot-ai-powered.vercel.app",
         },
         {
             title: "Bangladesh Traffic Flow Dataset",
             subtitle: "Deep Learning Vehicle Detection",
-            description: "Developed a computer vision system for vehicle detection and classification under Bangladesh traffic conditions.",
+            description: "Developed a computer vision system for vehicle detection and classification under real-world Bangladesh traffic conditions.",
             points: [
-                "Implemented YOLO detection with Grad-CAM/EigenCAM-based model interpretation and interactive inference.",
+                "Implemented YOLO-based detection with Grad-CAM/EigenCAM interpretability and interactive inference workflows.",
             ],
             tech: ["PyTorch", "YOLO", "OpenCV", "NumPy", "Pandas", "Streamlit", "Gradio"],
+            githubUrl: "https://github.com/Shah-Abdul-Mazid/CSE475FinalProject",
+            liveUrl: "",
         },
         {
             title: "Brain Tumor Detection and Classification",
             subtitle: "MobDenseNet with CBAM Attention",
-            description: "Developed a hybrid MobileNetV2â€“DenseNet121 model with CBAM attention for MRI-based brain tumor classification.",
+            description: "Developed a hybrid MobileNetV2–DenseNet121 architecture with CBAM attention for MRI-based brain tumor classification.",
             points: [
-                "Applied preprocessing, augmentation, classification, and Grad-CAM for explainable predictions.",
+                "Applied patient-level data splitting, augmentation, classification, and Grad-CAM for interpretable predictions.",
             ],
             tech: ["PyTorch", "MobileNetV2", "DenseNet121", "CBAM", "Grad-CAM", "Streamlit"],
+            githubUrl: "https://github.com/Shah-Abdul-Mazid/CapstoneProjectFinal",
+            liveUrl: "",
         },
         {
             title: "WhatsUpIn",
             subtitle: "AI-Powered Travel Recommendation Engine",
-            description: "Built an AI travel platform that generates personalized itineraries and automates travel-related workflows.",
+            description: "Built an AI-powered travel platform that generates personalized itineraries and automates travel-related workflows.",
             points: [
-                "Integrated OpenAI, n8n, Google Maps, Google Sheets, and Stripe for end-to-end automation.",
+                "Integrated OpenAI, n8n, Google Maps, Google Sheets, and Stripe to automate itinerary generation and travel operations.",
             ],
-            tech: ["OpenAI", "n8n", "APIs", "Google Maps", "Google Sheets", "Stripe"],
+            tech: ["OpenAI", "n8n", "Google Maps", "Google Sheets", "Stripe", "REST APIs"],
+            githubUrl: "https://github.com/Shah-Abdul-Mazid/Office_Projects/tree/master/jenstemebel",
+            liveUrl: "",
         },
     ],
     profiles: [
-        { label: "Portfolio", url: "https://shah-abdul-mazid-portfolio.vercel.app/home", text: "Portfolio Profile" },
-        { label: "GitHub", url: "https://github.com/Shah-Abdul-Mazid", text: "Github Profile" },
-        { label: "LinkedIn", url: "https://www.linkedin.com/in/shahabdulmazid", text: "LinkedIn Profile" },
-        { label: "Nexus Intelligence", url: "https://ai-rag-project-llm-based.vercel.app/auth/login", text: "Live Demo" },
+        { label: "Portfolio", url: "https://shahabdulmazidezan.me", text: "shahabdulmazidezan.me" },
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/shahabdulmazid", text: "in/shahabdulmazid" },
+        { label: "GitHub", url: "https://github.com/Shah-Abdul-Mazid", text: "github.com/Shah-Abdul-Mazid" },
+        { label: "Scholar", url: "https://scholar.google.com/citations?user=TYkiwUgAAAAJ", text: "Google Scholar" },
+        { label: "ORCID", url: "https://orcid.org/0009-0009-6864-5343", text: "0009-0009-6864-5343" },
+        { label: "ResearchGate", url: "https://www.researchgate.net/profile/Shah-Abdul-Mazid", text: "ResearchGate" },
     ],
-    
 };

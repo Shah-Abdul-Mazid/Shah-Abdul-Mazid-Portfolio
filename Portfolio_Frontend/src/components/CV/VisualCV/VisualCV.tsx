@@ -2,9 +2,8 @@
 import { MapPin, Mail, Phone, Linkedin, Github, GraduationCap, Globe } from 'lucide-react';
 import { visualCvData } from '../../../data/visualCvData';
 import { usePortfolio } from '../../../context/PortfolioContext';
-import { getUpdatedAchievements, getUpdatedHighlights } from '../../../utils/buildAchievements';
+import { getUpdatedAchievements } from '../../../utils/buildAchievements';
 import './visual-cv.css';
-
 
 const OrcidIcon: React.FC<{ size?: number }> = ({ size = 10 }) => (
     <svg
@@ -41,15 +40,15 @@ export const VisualCV: React.FC = () => {
         languages,
         toolsAndPlatforms,
         achievements,
-        highlights,
+        keyAchievements,
         researchInterests,
         careerFocus,
         experience,
+        memberships,
         publications,
-        certifications,
+        detailedCertifications,
         competitions,
         projects,
-        profiles,
         references,
     } = visualCvData;
 
@@ -76,21 +75,26 @@ export const VisualCV: React.FC = () => {
     const displayedPublications = useMemo(() => dynamicPublications.slice(0, 2), [dynamicPublications]);
     const remainingPubCount = dynamicPublications.length - displayedPublications.length;
 
-    /* Dynamic achievements (publication summary auto-scales, other 4 bullets preserved) */
-    const dynamicAchievements = useMemo(() =>
-        getUpdatedAchievements(portfolioData?.papers, portfolioData?.certifications, achievements),
-        [portfolioData?.papers, portfolioData?.certifications, achievements]
-    );
+    /* Dynamic achievements preserving structured labels */
+    const dynamicKeyAchievements = useMemo(() => {
+        const updatedStrings = getUpdatedAchievements(
+            portfolioData?.papers,
+            portfolioData?.certifications,
+            achievements
+        );
+        return keyAchievements.map((item, idx) => ({
+            label: item.label,
+            text: updatedStrings[idx] ?? item.text,
+        }));
+    }, [portfolioData?.papers, portfolioData?.certifications, achievements, keyAchievements]);
 
-    /* Dynamic highlights (research card auto-scales, other 3 cards preserved) */
-    const dynamicHighlights = useMemo(() =>
-        getUpdatedHighlights(portfolioData?.papers, highlights),
-        [portfolioData?.papers, highlights]
-    );
+    /* Split projects on Page 2: 1 in Left Column (matching PDF), 4 in Right Column */
+    const leftProjects = useMemo(() => projects.slice(0, 1), [projects]);
+    const rightProjects = useMemo(() => projects.slice(1), [projects]);
 
-    /* Split projects: 3 in Page 2 Left Column, 2 in Page 2 Right Column */
-    const leftProjects = useMemo(() => projects.slice(0, 3), [projects]);
-    const rightProjects = useMemo(() => projects.slice(3), [projects]);
+    /* Split detailed certifications on Page 3: 11 in Left Column, 5 in Right Column (matching PDF) */
+    const leftCerts = useMemo(() => detailedCertifications.slice(0, 11), [detailedCertifications]);
+    const rightCerts = useMemo(() => detailedCertifications.slice(11), [detailedCertifications]);
 
     /* Helper to bold author's own name */
     const renderAuthors = (authorsStr: string) => {
@@ -100,14 +104,62 @@ export const VisualCV: React.FC = () => {
         );
     };
 
+    const renderProjectCard = (proj: (typeof projects)[number], key: number, extraStyle?: React.CSSProperties) => (
+        <div key={key} className="v2-project-item" style={extraStyle}>
+            <div className="v2-project-title">
+                {proj.title}
+                {proj.githubUrl && (
+                    <a
+                        href={proj.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="v2-project-link"
+                    >
+                        {' '}[GitHub]
+                    </a>
+                )}
+                {proj.liveUrl && (
+                    <>
+                        {' | '}
+                        <a
+                            href={proj.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="v2-project-link"
+                        >
+                            [Live Demo]
+                        </a>
+                    </>
+                )}
+            </div>
+            <div className="v2-project-subtitle">{proj.subtitle}</div>
+            <div className="v2-project-desc">{proj.description}</div>
+            <ul className="v2-ul">
+                {proj.points.map((pt, j) => (
+                    <li key={j}>{pt}</li>
+                ))}
+                {proj.tech.length > 0 && (
+                    <li><b>Tech:</b> {proj.tech.join(', ')}</li>
+                )}
+            </ul>
+        </div>
+    );
+
+    const renderCertItem = (cert: (typeof detailedCertifications)[number], key: number) => (
+        <li key={key} className="v2-cert-item">
+            <b>{cert.title}</b> ({cert.issuer}, {cert.date};{' '}
+            <code className="v2-cert-id">{cert.credentialId}</code>) — {cert.description}
+        </li>
+    );
+
     return (
         <div className="v2-cv-container">
 
             {/* ══════════════════════════════════════════
-                PAGE 1 — Exactly 1 A4 Page (210 x 297 mm)
+                PAGE 1 — A4 Page (210 x 297 mm)
+                Header + Summary + 2 Columns:
                 Left:  Technical Skills -> Education -> Languages
-                Right: Research Interests -> Career Focus -> Tools & Platforms -> Key Achievements
-                Both columns end on the EXACT same horizontal line
+                Right: Research Interests -> Career Focus -> Tools & Platforms -> Key Achievements & Highlights
                 ══════════════════════════════════════════ */}
             <div className="v2-page" id="cv-page-1">
 
@@ -188,7 +240,7 @@ export const VisualCV: React.FC = () => {
                 <h3 className="v2-sec-heading v2-sec-summary">Professional Summary</h3>
                 <p className="v2-summary-text">{summary}</p>
 
-                {/* ── Page 1 Two-column grid (matching LaTeX multicols) ── */}
+                {/* ── Page 1 Two-column grid ── */}
                 <div className="v2-two-col">
 
                     {/* ── LEFT COLUMN ── */}
@@ -208,29 +260,22 @@ export const VisualCV: React.FC = () => {
                         <div className="v2-sec-block">
                             <h3 className="v2-sec-heading">Education</h3>
                             {education.map((edu, i) => {
-                                const isBSc = edu.degree.toLowerCase().includes("b.sc") || edu.degree.toLowerCase().includes("bachelor");
-                                const eduResult = (edu as any).result || (
-                                    isBSc ? "2.56" :
-                                    (edu.degree.toLowerCase().includes("higher secondary") || edu.degree.toLowerCase().includes("hsc")) ? "4.08" :
-                                    (edu.degree.toLowerCase().includes("secondary school") || edu.degree.toLowerCase().includes("ssc")) ? "4.00" : ""
-                                );
-                                const groupOrMajor = isBSc ? "Major: Intelligent Systems & Data Science" : "Group: Science";
+                                const detailLine = edu.major || (edu.group ? `Group: ${edu.group}` : edu.details);
                                 return (
-                                <div key={i} className="v2-edu-item">
-                                    <div className="v2-edu-row">
-                                        <span className="v2-edu-degree">{edu.degree}</span>
-                                        <span className="v2-edu-period">{edu.period}</span>
+                                    <div key={i} className="v2-edu-item">
+                                        <div className="v2-edu-row">
+                                            <span className="v2-edu-degree">{edu.degree}</span>
+                                            <span className="v2-edu-period">{edu.period}</span>
+                                        </div>
+                                        <div className="v2-edu-inst">{edu.institution}</div>
+                                        {detailLine && <div className="v2-edu-details">{detailLine}</div>}
+                                        {edu.result && <div className="v2-edu-details">Result: {edu.result}</div>}
                                     </div>
-                                    <div className="v2-edu-inst">{edu.institution}</div>
-                                    <div className="v2-edu-details">{groupOrMajor}</div>
-                                    {eduResult && <div className="v2-edu-details">Result: {eduResult}</div>}
-                                </div>
                                 );
                             })}
                         </div>
-                        
 
-                        {/* Languages — Anchored so bottom aligns with right column */}
+                        {/* Languages */}
                         <div className="v2-sec-block v2-lang-block">
                             <h3 className="v2-sec-heading">Languages</h3>
                             {languages.map((lang, i) => (
@@ -241,7 +286,7 @@ export const VisualCV: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* ── RIGHT COLUMN (matching PDF right column) ── */}
+                    {/* ── RIGHT COLUMN ── */}
                     <div className="v2-col-right">
 
                         {/* Research Interests */}
@@ -272,12 +317,15 @@ export const VisualCV: React.FC = () => {
                             ))}
                         </div>
 
-                        {/* Key Achievements — Anchored so bottom aligns with left column */}
+                        {/* Key Achievements & Highlights */}
                         <div className="v2-sec-block v2-achieve-block">
-                            <h3 className="v2-sec-heading">Key Achievements</h3>
+                            <h3 className="v2-sec-heading">Key Achievements &amp; Highlights</h3>
                             <ul className="v2-ul">
-                                {dynamicAchievements.map((ach, i) => (
-                                    <li key={i}>{ach}</li>
+                                {dynamicKeyAchievements.map((ach, i) => (
+                                    <li key={i}>
+                                        {ach.label ? <b>{ach.label}: </b> : null}
+                                        {ach.text}
+                                    </li>
                                 ))}
                             </ul>
                         </div>
@@ -286,29 +334,19 @@ export const VisualCV: React.FC = () => {
             </div>
 
             {/* ══════════════════════════════════════════
-                PAGE 2 — Exactly 1 A4 Page (210 x 297 mm)
-                Matches Overleaf LaTeX Page 2
-                Both columns end on the EXACT same horizontal line
+                PAGE 2 — A4 Page (210 x 297 mm)
+                Left:  Professional Experience -> Memberships & Certifications -> Selected Projects (1)
+                Right: Selected Projects (2-5) -> Publications
                 ══════════════════════════════════════════ */}
-            <div className="v2-page" id="cv-page-2">
+            <div className="v2-page v2-page-cont" id="cv-page-2">
                 <div className="v2-two-col">
 
                     {/* Left Column */}
                     <div className="v2-col-left">
 
-                        {/* Professional Highlights */}
-                        <div className="v2-sec-block">
-                            <h3 className="v2-sec-heading v2-sec-heading-first">Professional Highlights</h3>
-                            {dynamicHighlights.map((hl, i) => (
-                                <div key={i} className="v2-highlight-item">
-                                    <b>{hl.title}:</b> {hl.description}
-                                </div>
-                            ))}
-                        </div>
-
                         {/* Professional Experience */}
                         <div className="v2-sec-block">
-                            <h3 className="v2-sec-heading">Professional Experience</h3>
+                            <h3 className="v2-sec-heading v2-sec-heading-first">Professional Experience</h3>
                             {experience.map((exp, i) => (
                                 <div key={i} className="v2-exp-item">
                                     <div className="v2-exp-header">
@@ -327,96 +365,40 @@ export const VisualCV: React.FC = () => {
                             ))}
                         </div>
 
-                        {/* Selected Projects (First 3) — Anchored at bottom */}
-                        <div className="v2-sec-block v2-left-projects-block">
+                        {/* Memberships & Certifications */}
+                        {memberships.length > 0 && (
+                            <div className="v2-sec-block">
+                                <h3 className="v2-sec-heading">Memberships &amp; Certifications</h3>
+                                <ul className="v2-ul">
+                                    {memberships.map((m, i) => (
+                                        <li key={i}>
+                                            <b>{m.title}</b> — {m.organization}, {m.location} ({m.period}). {m.description}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+
+                        {/* Selected Projects (First 1) */}
+                        <div className="v2-sec-block">
                             <h3 className="v2-sec-heading">Selected Projects</h3>
-                            {leftProjects.map((proj, i) => (
-                                <div key={i} className="v2-project-item">
-                                    <div className="v2-project-title">
-                                        {proj.title}
-                                        {proj.githubUrl && (
-                                            <a
-                                                href={proj.githubUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="v2-project-link"
-                                            >
-                                                {' '}[GitHub]
-                                            </a>
-                                        )}
-                                        {proj.liveUrl && (
-                                            <a
-                                                href={proj.liveUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="v2-project-link"
-                                            >
-                                                {' '}[Live Demo]
-                                            </a>
-                                        )}
-                                    </div>
-                                    <div className="v2-project-subtitle">{proj.subtitle}</div>
-                                    <div className="v2-project-desc">{proj.description}</div>
-                                    <ul className="v2-ul">
-                                        {proj.points.map((pt, j) => (
-                                            <li key={j}>{pt}</li>
-                                        ))}
-                                        {proj.tech.length > 0 && (
-                                            <li><b>Tech:</b> {proj.tech.join(', ')}</li>
-                                        )}
-                                    </ul>
-                                </div>
-                            ))}
+                            {leftProjects.map((proj, i) => renderProjectCard(proj, i))}
                         </div>
                     </div>
 
                     {/* Right Column */}
                     <div className="v2-col-right">
 
-                        {/* Selected Projects Continuation (Last 2) */}
+                        {/* Selected Projects Continuation (Remaining 4) */}
                         <div className="v2-sec-block">
-                            {rightProjects.map((proj, i) => (
-                                <div key={i} className="v2-project-item" style={{ marginTop: i === 0 ? '1mm' : undefined }}>
-                                    <div className="v2-project-title">
-                                        {proj.title}
-                                        {proj.githubUrl && (
-                                            <a
-                                                href={proj.githubUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="v2-project-link"
-                                            >
-                                                {' '}[GitHub]
-                                            </a>
-                                        )}
-                                        {proj.liveUrl && (
-                                            <a
-                                                href={proj.liveUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="v2-project-link"
-                                            >
-                                                {' '}[Live Demo]
-                                            </a>
-                                        )}
-                                    </div>
-                                    <div className="v2-project-subtitle">{proj.subtitle}</div>
-                                    <div className="v2-project-desc">{proj.description}</div>
-                                    <ul className="v2-ul">
-                                        {proj.points.map((pt, j) => (
-                                            <li key={j}>{pt}</li>
-                                        ))}
-                                        {proj.tech.length > 0 && (
-                                            <li><b>Tech:</b> {proj.tech.join(', ')}</li>
-                                        )}
-                                    </ul>
-                                </div>
-                            ))}
+                            {rightProjects.map((proj, i) =>
+                                renderProjectCard(proj, i, i === 0 ? { marginTop: '0.5mm' } : undefined)
+                            )}
                         </div>
 
-                        {/* Publication */}
+                        {/* Publications */}
                         <div className="v2-sec-block">
-                            <h3 className="v2-sec-heading">Publication</h3>
+                            <h3 className="v2-sec-heading">Publications</h3>
                             {displayedPublications.map((pub, i) => (
                                 <div key={i} className="v2-pub-item">
                                     <div className="v2-pub-title">{pub.title}</div>
@@ -451,16 +433,37 @@ export const VisualCV: React.FC = () => {
                                 </div>
                             )}
                         </div>
+                    </div>
+                </div>
+            </div>
 
-                        {/* Certifications */}
+            {/* ══════════════════════════════════════════
+                PAGE 3 — A4 Page (210 x 297 mm)
+                Left:  Certifications (1-11)
+                Right: Certifications (12-16) -> Competitions & Awards -> References
+                ══════════════════════════════════════════ */}
+            <div className="v2-page v2-page-cont" id="cv-page-3">
+                <div className="v2-two-col">
+
+                    {/* Left Column */}
+                    <div className="v2-col-left">
                         <div className="v2-sec-block">
-                            <h3 className="v2-sec-heading">Certifications</h3>
-                            <ul className="v2-ul">
-                                {certifications.map((cert, i) => (
-                                    <li key={i}>{cert}</li>
-                                ))}
+                            <h3 className="v2-sec-heading v2-sec-heading-first">Certifications</h3>
+                            <ul className="v2-ul v2-cert-ul">
+                                {leftCerts.map((cert, i) => renderCertItem(cert, i))}
                             </ul>
                         </div>
+                    </div>
+
+                    {/* Right Column */}
+                    <div className="v2-col-right">
+                        {rightCerts.length > 0 && (
+                            <div className="v2-sec-block">
+                                <ul className="v2-ul v2-cert-ul">
+                                    {rightCerts.map((cert, i) => renderCertItem(cert, i))}
+                                </ul>
+                            </div>
+                        )}
 
                         {/* Competitions & Awards */}
                         <div className="v2-sec-block">
@@ -472,8 +475,8 @@ export const VisualCV: React.FC = () => {
                             ))}
                         </div>
 
-                        {/* References / Profiles — Anchored at bottom */}
-                        {references && references.length > 0 ? (
+                        {/* References */}
+                        {references.length > 0 && (
                             <div className="v2-sec-block v2-references-block">
                                 <h3 className="v2-sec-heading">References</h3>
                                 {references.map((ref, i) => (
@@ -481,6 +484,11 @@ export const VisualCV: React.FC = () => {
                                         <b>{ref.label}:</b><br />
                                         <span>{ref.name}</span><br />
                                         <span style={{ color: 'var(--v2-muted)' }}>{ref.affiliation}</span><br />
+                                        {ref.role && (
+                                            <>
+                                                <span><i>Role:</i> {ref.role}</span><br />
+                                            </>
+                                        )}
                                         {ref.email && (
                                             <span>
                                                 Email:{' '}
@@ -489,18 +497,6 @@ export const VisualCV: React.FC = () => {
                                                 </a>
                                             </span>
                                         )}
-                                    </div>
-                                ))}
-                            </div>
-                        ) : (
-                            <div className="v2-sec-block v2-profiles-block">
-                                <h3 className="v2-sec-heading">Online Profiles</h3>
-                                {profiles.map((prof, i) => (
-                                    <div key={i} className="v2-profile-item">
-                                        <b>{prof.label}:</b>{' '}
-                                        <a href={prof.url} target="_blank" rel="noreferrer" className="v2-link">
-                                            {prof.text}
-                                        </a>
                                     </div>
                                 ))}
                             </div>

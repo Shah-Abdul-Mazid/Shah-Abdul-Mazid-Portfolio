@@ -316,65 +316,65 @@
 }
 
 /* ════════════════════════════════════════════════════════════
-   PAGE 2 SPECIFIC STYLES — Perfectly Balanced Full A4 Fill
+   PAGE 2 & PAGE 3 CONTINUATION STYLES — Balanced A4 Fill
    ════════════════════════════════════════════════════════════ */
 
-#cv-page-2 .v2-sec-heading {
+.v2-page-cont .v2-sec-heading {
   font-size: 9.1pt;
   margin: 0 0 1.3mm 0;
   padding-bottom: 0.4mm;
 }
 
-#cv-page-2 .v2-sec-block:not(:first-child) {
-  margin-top: 3.3mm;
+.v2-page-cont .v2-sec-block:not(:first-child) {
+  margin-top: 3mm;
 }
 
 /* Highlights */
-#cv-page-2 .v2-highlight-item {
+.v2-page-cont .v2-highlight-item {
   font-size: 8.3pt;
   margin-bottom: 2mm;
   line-height: 1.32;
   color: var(--v2-text);
 }
 
-#cv-page-2 .v2-highlight-item:last-child {
+.v2-page-cont .v2-highlight-item:last-child {
   margin-bottom: 0;
 }
 
-#cv-page-2 .v2-highlight-item b {
+.v2-page-cont .v2-highlight-item b {
   font-weight: 700;
   color: var(--v2-dark);
 }
 
 /* Experience */
-#cv-page-2 .v2-exp-item {
-  margin-bottom: 2.8mm;
+.v2-page-cont .v2-exp-item {
+  margin-bottom: 2.5mm;
 }
 
-#cv-page-2 .v2-exp-item:last-child {
+.v2-page-cont .v2-exp-item:last-child {
   margin-bottom: 0;
 }
 
-#cv-page-2 .v2-exp-header {
+.v2-page-cont .v2-exp-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
 }
 
-#cv-page-2 .v2-exp-role {
+.v2-page-cont .v2-exp-role {
   font-weight: 700;
   font-size: 8.7pt;
   color: var(--v2-dark);
 }
 
-#cv-page-2 .v2-exp-period {
+.v2-page-cont .v2-exp-period {
   font-weight: 700;
   font-size: 8.1pt;
   color: var(--v2-dark);
   white-space: nowrap;
 }
 
-#cv-page-2 .v2-exp-company {
+.v2-page-cont .v2-exp-company {
   font-size: 8.1pt;
   color: #444444;
   font-style: italic;
@@ -382,64 +382,64 @@
   line-height: 1.2;
 }
 
-#cv-page-2 .v2-ul {
+.v2-page-cont .v2-ul {
   margin: 0.4mm 0 0 4mm;
   padding: 0;
   list-style: disc;
 }
 
-#cv-page-2 .v2-ul li {
-  font-size: 8.2pt;
-  margin-bottom: 0.9mm;
-  line-height: 1.28;
+.v2-page-cont .v2-ul li {
+  font-size: 8.1pt;
+  margin-bottom: 0.85mm;
+  line-height: 1.26;
   color: var(--v2-text);
 }
 
-#cv-page-2 .v2-ul li:last-child {
+.v2-page-cont .v2-ul li:last-child {
   margin-bottom: 0;
 }
 
 /* Projects */
-#cv-page-2 .v2-project-item {
-  margin-bottom: 2.5mm;
+.v2-page-cont .v2-project-item {
+  margin-bottom: 2.4mm;
 }
 
-#cv-page-2 .v2-project-item:last-child {
+.v2-page-cont .v2-project-item:last-child {
   margin-bottom: 0;
 }
 
-#cv-page-2 .v2-project-title {
+.v2-page-cont .v2-project-title {
   font-weight: 700;
-  font-size: 8.6pt;
+  font-size: 8.5pt;
   color: var(--v2-dark);
   line-height: 1.2;
 }
 
-#cv-page-2 .v2-project-subtitle {
+.v2-page-cont .v2-project-subtitle {
   font-size: 8pt;
   color: var(--v2-muted);
   font-style: italic;
   line-height: 1.18;
 }
 
-#cv-page-2 .v2-project-desc {
+.v2-page-cont .v2-project-desc {
   font-size: 8.1pt;
   color: var(--v2-text);
   margin-top: 0.4mm;
   margin-bottom: 0.4mm;
-  line-height: 1.26;
+  line-height: 1.25;
 }
 
 /* Publications */
-#cv-page-2 .v2-pub-item {
+.v2-page-cont .v2-pub-item {
   margin-bottom: 2.3mm;
 }
 
-#cv-page-2 .v2-pub-item:last-child {
+.v2-page-cont .v2-pub-item:last-child {
   margin-bottom: 0;
 }
 
-#cv-page-2 .v2-pub-title {
+.v2-page-cont .v2-pub-title {
   font-weight: 700;
   font-size: 8.3pt;
   line-height: 1.24;
@@ -447,63 +447,76 @@
   margin-bottom: 0.35mm;
 }
 
-#cv-page-2 .v2-pub-authors {
+.v2-page-cont .v2-pub-authors {
   font-size: 7.9pt;
   color: #444444;
   line-height: 1.24;
   margin-bottom: 0.25mm;
 }
 
-#cv-page-2 .v2-pub-venue {
+.v2-page-cont .v2-pub-venue {
   font-size: 7.9pt;
   color: var(--v2-text);
   font-style: italic;
   line-height: 1.22;
 }
 
-#cv-page-2 .v2-pub-doi {
+.v2-page-cont .v2-pub-doi {
   font-size: 7.9pt;
   color: var(--v2-text);
   line-height: 1.22;
 }
 
-#cv-page-2 .v2-link {
+.v2-page-cont .v2-link {
   color: #000000;
   text-decoration: underline;
 }
 
-#cv-page-2 .v2-link:hover {
+.v2-page-cont .v2-link:hover {
   color: var(--v2-secondary);
 }
 
+/* Certifications (Page 3) */
+.v2-page-cont .v2-cert-ul li.v2-cert-item {
+  font-size: 8.1pt;
+  margin-bottom: 1.5mm;
+  line-height: 1.28;
+}
+
+.v2-page-cont .v2-cert-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  font-size: 7.8pt;
+}
+
 /* Competitions */
-#cv-page-2 .v2-comp-item {
+.v2-page-cont .v2-comp-item {
   font-size: 8.2pt;
   margin-bottom: 1.4mm;
   line-height: 1.24;
 }
 
-#cv-page-2 .v2-comp-item:last-child {
+.v2-page-cont .v2-comp-item:last-child {
   margin-bottom: 0;
 }
 
-#cv-page-2 .v2-comp-item b {
+.v2-page-cont .v2-comp-item b {
   font-weight: 700;
   color: var(--v2-dark);
 }
 
 /* Online Profiles */
-#cv-page-2 .v2-profile-item {
+.v2-page-cont .v2-profile-item {
   font-size: 8.2pt;
   margin-bottom: 1.4mm;
   line-height: 1.24;
 }
 
-#cv-page-2 .v2-profile-item:last-child {
+.v2-page-cont .v2-profile-item:last-child {
   margin-bottom: 0;
 }
 
-#cv-page-2 .v2-profile-item b {
+.v2-page-cont .v2-profile-item b {
   font-weight: 700;
   color: var(--v2-dark);
 }
@@ -546,7 +559,7 @@
   }
 }
 
-#cv-page-2 .v2-project-link {
+.v2-page-cont .v2-project-link {
   color: var(--v2-navy, #243B5A);
   text-decoration: underline;
   font-weight: 600;
@@ -554,23 +567,23 @@
   margin-left: 3px;
 }
 
-#cv-page-2 .v2-project-link:hover {
+.v2-page-cont .v2-project-link:hover {
   color: var(--v2-blue, #2F527F);
 }
 
 /* References */
-#cv-page-2 .v2-ref-item {
+.v2-page-cont .v2-ref-item {
   font-size: 8.3pt;
   margin-bottom: 2mm;
   line-height: 1.32;
   color: var(--v2-text);
 }
 
-#cv-page-2 .v2-ref-item:last-child {
+.v2-page-cont .v2-ref-item:last-child {
   margin-bottom: 0;
 }
 
-#cv-page-2 .v2-ref-item b {
+.v2-page-cont .v2-ref-item b {
   font-weight: 700;
   color: var(--v2-dark);
 }
