@@ -181,6 +181,20 @@ export const visualCvData: VisualCvData = {
     ],
     experience: [
         {
+            role: "Intern - Full Stack Web Development",
+            company: "NEXOGS Systems Ltd.",
+            location: "Dhaka, Bangladesh",
+            period: "Dec 2026 – Present",
+            points: [
+                "Assist in developing and maintaining web-based applications using modern frontend and backend technologies.",
+                "Develop responsive and user-friendly web interfaces using React.js, Vue.js, HTML5, CSS3, and JavaScript.",
+                "Build and integrate RESTful APIs and third-party services using Node.js, Express.js, and backend technologies.",
+                "Work with relational and NoSQL databases, including MySQL and MongoDB, for application data management.",
+                "Perform application debugging, testing, and optimization to improve functionality, reliability, and performance.",
+                "Collaborate with senior developers, UI/UX designers, and project teams while following Git/GitHub version control and modern software development practices."
+            ],
+        },
+        {
             role: "Associate Member (A-31537) • Valid through 2028",
             company: "Institution of Engineers, Bangladesh (IEB)",
             location: "Dhaka, Bangladesh",
