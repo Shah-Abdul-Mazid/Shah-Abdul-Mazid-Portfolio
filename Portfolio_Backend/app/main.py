@@ -469,13 +469,13 @@ async def sitemap_xml(request: Request, raw: str | None = None):
         <span class="badge-std">Sitemaps 0.9 Standard</span>
         <span class="badge-count">{count} Canonical Public URLs</span>
       </div>
-      <h1>SHAH ABDUL MAZID - XML Sitemap</h1>
+      <h1>ENGR. SHAH ABDUL MAZID - XML Sitemap</h1>
       <p class="desc">
         Public crawler index for <span class="domain">shahabdulmazidezan.me</span> . Private dashboard and internal API endpoints are excluded.
       </p>
       <div class="header-footer">
         <div class="credit">
-          Engineered by <strong>Engr. Shah Abdul Mazid</strong> (AI &amp; ML Engineer)
+          Engineered by <strong>ENGR. SHAH ABDUL MAZID</strong> (AI &amp; ML Engineer)
         </div>
         <div class="btn-group">
           <a class="btn" href="https://shahabdulmazidezan.me/home">Portfolio</a>
@@ -503,7 +503,7 @@ async def sitemap_xml(request: Request, raw: str | None = None):
     </div>
 
     <div class="bottom-meta">
-      <span>Generated for <span class="brand">SHAH ABDUL MAZID</span></span>
+      <span>Generated for <span class="brand">ENGR. SHAH ABDUL MAZID</span></span>
       <span>Search crawlers automatically receive application/xml</span>
     </div>
   </div>
