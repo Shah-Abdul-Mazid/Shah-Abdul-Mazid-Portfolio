@@ -1,17 +1,21 @@
-﻿from datetime import datetime, timezone
+﻿import asyncio
+import os
+from datetime import datetime, timezone
 from html import escape
+
+import cloudinary
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.openapi.docs import get_swagger_ui_html, get_swagger_ui_oauth2_redirect_html, get_redoc_html
-from fastapi.responses import JSONResponse, HTMLResponse, Response
-from app.db import connect_to_mongo, close_mongo_connection
+from fastapi.openapi.docs import (
+    get_redoc_html,
+    get_swagger_ui_html,
+    get_swagger_ui_oauth2_redirect_html,
+)
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
-from app.api.v1.endpoints import portfolio, admin, analytics, messages, upload, agent
+from app.api.v1.endpoints import admin, agent, analytics, messages, portfolio, upload
 from app.config import settings
-import cloudinary
-import asyncio
-
-import os
+from app.db import close_mongo_connection, connect_to_mongo
 from app.middleware.security import SecurityMiddleware
 
 app = FastAPI(title=settings.PROJECT_NAME)
@@ -20,7 +24,9 @@ app = FastAPI(title=settings.PROJECT_NAME)
 app.add_middleware(SecurityMiddleware)
 
 # --- 2. HARDENED CORS CONFIGURATION ---
-env_origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
+env_origins = [
+    o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()
+]
 allowed_origins = [
     "http://localhost:5173",
     "http://localhost:3000",
@@ -47,6 +53,7 @@ app.add_middleware(
     expose_headers=["Retry-After"],
 )
 
+
 # --- 2. DB EVENTS ---
 @app.on_event("startup")
 async def startup_db_client():
@@ -69,7 +76,7 @@ elif settings.is_cloudinary_configured:
         cloud_name=settings.CLOUDINARY_CLOUD_NAME,
         api_key=settings.CLOUDINARY_API_KEY,
         api_secret=settings.CLOUDINARY_API_SECRET,
-        secure=True
+        secure=True,
     )
     print("[FastAPI] Cloudinary Configured via Individual Keys!")
 else:
@@ -84,6 +91,7 @@ app.include_router(messages.router, prefix="/api/messages", tags=["Messages"])
 app.include_router(upload.router, prefix="/api/upload", tags=["Uploads"])
 app.include_router(agent.router, prefix="/api/agent", tags=["AI Agent"])
 
+
 # --- 5. CORE ENDPOINTS ---
 @app.get("/health")
 @app.get("/api/v1/health")
@@ -92,13 +100,14 @@ async def health():
     # Attempt a simple ping to verify MongoDB
     try:
         from app.db import get_database
+
         db_inst = get_database()
         if db_inst is not None:
-             # Basic command with timeout to verify connection
-             await asyncio.wait_for(db_inst.command("ping"), timeout=2.0)
-             db_status = "Connected"
+            # Basic command with timeout to verify connection
+            await asyncio.wait_for(db_inst.command("ping"), timeout=2.0)
+            db_status = "Connected"
         else:
-             db_status = "Disconnected"
+            db_status = "Disconnected"
     except Exception:
         db_status = "Error"
 
@@ -111,26 +120,27 @@ async def health():
     except Exception:
         cloudinary_status = "Error"
 
-
-
     return {
         "status": "online",
         "database": db_status,
         "cloudinary": cloudinary_status,
-        "engine": "FastAPI Professional Migration Complete"
+        "engine": "FastAPI Professional Migration Complete",
     }
+
 
 @app.get("/version")
 async def get_version():
     return {
         "version": "1.1.0-MODULAR",
         "engine": "FastAPI Professional Migration",
-        "status": "Production-Hardened"
+        "status": "Production-Hardened",
     }
+
 
 @app.get("/")
 async def root():
     return {"message": "Welcome to the Portfolio & AI Agent Backend API"}
+
 
 # --- 6. ROCK-SOLID API DOCUMENTATION ENDPOINTS ---
 def _generate_swagger_ui(openapi_path: str = "/openapi.json"):
@@ -171,29 +181,34 @@ def _generate_swagger_ui(openapi_path: str = "/openapi.json"):
 </body>
 </html>""")
 
+
 @app.get("/docs", include_in_schema=False)
 async def swagger_docs():
     return _generate_swagger_ui("/openapi.json")
 
+
 @app.get("/api/docs", include_in_schema=False)
 async def api_swagger_docs():
     return _generate_swagger_ui("/api/openapi.json")
+
 
 @app.get("/redoc", include_in_schema=False)
 async def redoc_html():
     return get_redoc_html(
         openapi_url="/openapi.json",
         title=f"{settings.PROJECT_NAME} - ReDoc",
-        redoc_js_url="https://cdnjs.cloudflare.com/ajax/libs/redoc/2.1.5/redoc.standalone.js"
+        redoc_js_url="https://cdnjs.cloudflare.com/ajax/libs/redoc/2.1.5/redoc.standalone.js",
     )
+
 
 @app.get("/api/redoc", include_in_schema=False)
 async def api_redoc_html():
     return get_redoc_html(
         openapi_url="/api/openapi.json",
         title=f"{settings.PROJECT_NAME} - ReDoc",
-        redoc_js_url="https://cdnjs.cloudflare.com/ajax/libs/redoc/2.1.5/redoc.standalone.js"
+        redoc_js_url="https://cdnjs.cloudflare.com/ajax/libs/redoc/2.1.5/redoc.standalone.js",
     )
+
 
 @app.get("/openapi.json", include_in_schema=False)
 @app.get("/api/openapi.json", include_in_schema=False)
@@ -202,14 +217,46 @@ async def openapi_schema():
 
 
 SITEMAP_URLS = [
-    {"loc": "https://shahabdulmazidezan.me/home", "priority": "1.0", "changefreq": "Weekly"},
-    {"loc": "https://shahabdulmazidezan.me/profile", "priority": "0.9", "changefreq": "Monthly"},
-    {"loc": "https://shahabdulmazidezan.me/skills", "priority": "0.8", "changefreq": "Monthly"},
-    {"loc": "https://shahabdulmazidezan.me/publications", "priority": "0.9", "changefreq": "Monthly"},
-    {"loc": "https://shahabdulmazidezan.me/projects", "priority": "0.9", "changefreq": "Weekly"},
-    {"loc": "https://shahabdulmazidezan.me/references", "priority": "0.8", "changefreq": "Monthly"},
-    {"loc": "https://shahabdulmazidezan.me/contacts", "priority": "0.8", "changefreq": "Monthly"},
-    {"loc": "https://shahabdulmazidezan.me/resume", "priority": "0.7", "changefreq": "Monthly"},
+    {
+        "loc": "https://shahabdulmazidezan.me/home",
+        "priority": "1.0",
+        "changefreq": "Weekly",
+    },
+    {
+        "loc": "https://shahabdulmazidezan.me/profile",
+        "priority": "0.9",
+        "changefreq": "Monthly",
+    },
+    {
+        "loc": "https://shahabdulmazidezan.me/skills",
+        "priority": "0.8",
+        "changefreq": "Monthly",
+    },
+    {
+        "loc": "https://shahabdulmazidezan.me/publications",
+        "priority": "0.9",
+        "changefreq": "Monthly",
+    },
+    {
+        "loc": "https://shahabdulmazidezan.me/projects",
+        "priority": "0.9",
+        "changefreq": "Weekly",
+    },
+    {
+        "loc": "https://shahabdulmazidezan.me/references",
+        "priority": "0.8",
+        "changefreq": "Monthly",
+    },
+    {
+        "loc": "https://shahabdulmazidezan.me/contacts",
+        "priority": "0.8",
+        "changefreq": "Monthly",
+    },
+    {
+        "loc": "https://shahabdulmazidezan.me/resume",
+        "priority": "0.7",
+        "changefreq": "Monthly",
+    },
 ]
 
 
@@ -218,15 +265,30 @@ async def sitemap_xml(request: Request, raw: str | None = None):
     lastmod = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
     accept = (request.headers.get("accept") or "").lower()
     ua = (request.headers.get("user-agent") or "").lower()
-    is_crawler = any(bot in ua for bot in ("googlebot", "bingbot", "slurp", "duckduckbot", "baiduspider", "yandex", "applebot", "curl", "wget", "python-requests", "httpx"))
+    is_crawler = any(
+        bot in ua
+        for bot in (
+            "googlebot",
+            "bingbot",
+            "slurp",
+            "duckduckbot",
+            "baiduspider",
+            "yandex",
+            "applebot",
+            "curl",
+            "wget",
+            "python-requests",
+            "httpx",
+        )
+    )
 
     if raw == "1" or is_crawler or "text/html" not in accept:
         url_entries = "\n".join(
             f"""  <url>
-    <loc>{escape(item['loc'])}</loc>
+    <loc>{escape(item["loc"])}</loc>
     <lastmod>{lastmod}</lastmod>
-    <changefreq>{item['changefreq'].lower()}</changefreq>
-    <priority>{item['priority']}</priority>
+    <changefreq>{item["changefreq"].lower()}</changefreq>
+    <priority>{item["priority"]}</priority>
   </url>"""
             for item in SITEMAP_URLS
         )
@@ -234,13 +296,15 @@ async def sitemap_xml(request: Request, raw: str | None = None):
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {url_entries}
 </urlset>"""
-        return Response(content=xml_content, media_type="application/xml; charset=utf-8")
+        return Response(
+            content=xml_content, media_type="application/xml; charset=utf-8"
+        )
 
     rows_html = "\n".join(
         f"""          <tr>
-            <td><a class="url-link" href="{escape(item['loc'])}">{escape(item['loc'])}</a></td>
-            <td><span class="priority-pill">{escape(item['priority'])}</span></td>
-            <td>{escape(item['changefreq'])}</td>
+            <td><a class="url-link" href="{escape(item["loc"])}">{escape(item["loc"])}</a></td>
+            <td><span class="priority-pill">{escape(item["priority"])}</span></td>
+            <td>{escape(item["changefreq"])}</td>
             <td>{lastmod}</td>
           </tr>"""
         for item in SITEMAP_URLS
@@ -411,7 +475,7 @@ async def sitemap_xml(request: Request, raw: str | None = None):
       </p>
       <div class="header-footer">
         <div class="credit">
-          Engineered by <strong>Shah Abdul Mazid</strong> (AI &amp; ML Engineer)
+          Engineered by <strong>Engr. Shah Abdul Mazid</strong> (AI &amp; ML Engineer)
         </div>
         <div class="btn-group">
           <a class="btn" href="https://shahabdulmazidezan.me/home">Portfolio</a>
@@ -447,7 +511,9 @@ async def sitemap_xml(request: Request, raw: str | None = None):
 </html>"""
     return HTMLResponse(content=html_content)
 
+
 if __name__ == "__main__":
     import uvicorn
+
     # Same port as Node for zero-change frontend compatibility
     uvicorn.run("app.main:app", host="0.0.0.0", port=3001, reload=True)
