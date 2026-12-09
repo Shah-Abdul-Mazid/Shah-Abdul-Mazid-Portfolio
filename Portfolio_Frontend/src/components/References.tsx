@@ -191,7 +191,7 @@ const References = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void
 
                 .references-grid {
                     display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(310px, 380px));
+                    grid-template-columns: repeat(auto-fit, minmax(310px, 440px));
                     justify-content: center;
                     gap: 28px;
                     margin-top: 24px;
@@ -203,7 +203,7 @@ const References = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void
                     display: flex;
                     flex-direction: column;
                     gap: 18px;
-                    padding: 28px;
+                    padding: 26px 24px;
                     border-radius: 20px;
                     overflow: hidden;
                     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
@@ -236,19 +236,19 @@ const References = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void
                 .ref-card-top {
                     display: flex;
                     align-items: flex-start;
-                    gap: 16px;
+                    gap: 14px;
                 }
 
                 .ref-avatar {
-                    width: 54px;
-                    height: 54px;
-                    border-radius: 16px;
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 15px;
                     background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.28));
                     border: 1px solid rgba(56, 189, 248, 0.38);
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    font-size: 1.1rem;
+                    font-size: 1.05rem;
                     font-weight: 800;
                     letter-spacing: 0.04em;
                     color: #e0f2fe;
@@ -269,8 +269,9 @@ const References = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void
                 }
 
                 .ref-identity h3 {
-                    font-size: 1.15rem;
+                    font-size: clamp(0.98rem, 1.05vw, 1.04rem);
                     font-weight: 700;
+                    letter-spacing: -0.015em;
                     color: var(--text-color);
                     margin-bottom: 4px;
                     line-height: 1.3;
