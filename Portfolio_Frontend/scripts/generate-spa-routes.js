@@ -17,6 +17,7 @@ if (fs.existsSync(indexPath)) {
     'skills',
     'publications',
     'projects',
+    'references',
     'contacts',
     'resume',
     'resume/visual',

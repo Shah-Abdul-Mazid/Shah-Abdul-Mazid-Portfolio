@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import avtarImg from '../assets/avtar.webp';
+import { usePortfolio } from '../context/PortfolioContext';
 
 const Header = () => {
+    const { data } = usePortfolio();
     // Compact, professional navigation (less clutter)
     const compactLinks = [
         { to: '/home', label: 'Home' },
@@ -10,6 +12,7 @@ const Header = () => {
         { to: '/skills', label: 'Skills' },
         { to: '/publications', label: 'Publications' },
         { to: '/projects', label: 'Projects' },
+        { to: '/references', label: data.sections?.references?.navLabel || 'References' },
         { to: '/contacts', label: 'Contacts' },
     ];
 

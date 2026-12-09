@@ -928,6 +928,7 @@ export const mergeWorkWithCanonical = (apiWork?: any[]): WorkItem[] => {
 
 interface PortfolioContextType {
     data: PortfolioData;
+    isLoading: boolean;
     updateData: (newData: PortfolioData) => Promise<boolean>;
 }
 
@@ -972,6 +973,13 @@ const sanitizeData = (obj: any): any => {
 };
 
 export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [isLoading, setIsLoading] = useState<boolean>(() => {
+        if (typeof window !== 'undefined') {
+            return !localStorage.getItem('portfolio_data');
+        }
+        return false;
+    });
+
     // 1. Instant 0ms load: synchronously initialize from localStorage if available, else defaultData
     const [data, setData] = useState<PortfolioData>(() => {
         if (typeof window !== 'undefined') {
@@ -1051,6 +1059,8 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
                 } else {
                     console.warn('Backend API unreachable, using instant cached data...', err);
                 }
+            } finally {
+                setIsLoading(false);
             }
         };
 
@@ -1110,7 +1120,7 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
     };
 
     return (
-        <PortfolioContext.Provider value={{ data, updateData }}>
+        <PortfolioContext.Provider value={{ data, isLoading, updateData }}>
             {children}
         </PortfolioContext.Provider>
     );

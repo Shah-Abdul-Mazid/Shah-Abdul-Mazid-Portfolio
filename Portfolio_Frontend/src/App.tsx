@@ -8,6 +8,7 @@ const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const PublicationsPage = lazy(() => import('./pages/PublicationsPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const ContactsPage = lazy(() => import('./pages/ContactsPage'));
+const ReferencesPage = lazy(() => import('./pages/ReferencesPage'));
 const SkillsPage = lazy(() => import('./pages/SkillsPage'));
 
 // CV / Resume pages
@@ -64,6 +65,7 @@ function App() {
                             <Route path="/skills" element={<SkillsPage />} />
                             <Route path="/publications" element={<PublicationsPage />} />
                             <Route path="/projects" element={<ProjectsPage />} />
+                            <Route path="/references" element={<ReferencesPage />} />
                             <Route path="/contacts" element={<ContactsPage />} />
 
                             {/* CV / Resume Routes */}

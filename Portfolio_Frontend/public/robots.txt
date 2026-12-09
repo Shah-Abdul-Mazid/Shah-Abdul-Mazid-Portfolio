@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /login/admin
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://shahabdulmazidezan.me/sitemap.xml
