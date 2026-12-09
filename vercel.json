@@ -55,6 +55,12 @@
       }
     },
     {
+      "source": "/sitemap.xml",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
         "service": "frontend"
