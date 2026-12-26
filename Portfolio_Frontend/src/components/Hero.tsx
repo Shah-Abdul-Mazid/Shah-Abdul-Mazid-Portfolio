@@ -77,6 +77,8 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
     
     return (
         <section id="hero" className="hero section" style={{ 
+            width: '100%',
+            maxWidth: '100%',
             height: '100%',
             minHeight: 0,
             display: 'flex', 
@@ -159,7 +161,7 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                     </div>
                     <InlineAudioWaveform />
                     <p className="fade-in hero-roles-anim" ref={addToRefs}>
-                        <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', maxWidth: '100%' }}>
                             {(() => {
                                 const text = roles[roleIndex] || '';
                                 return text.split('').map((char, index) => {
@@ -215,6 +217,8 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                     gap: 1.25rem;
                     max-width: 1100px;
                     width: 100%;
+                    min-width: 0;
+                    box-sizing: border-box;
                     margin: 0 auto;
                 }
                 .hero-content > * {
@@ -634,6 +638,18 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                     .ieb-hero-badge {
                         border-radius: 18px !important;
                         padding: 8px 16px !important;
+                        max-width: 100% !important;
+                        box-sizing: border-box !important;
+                    }
+                    .ieb-hero-text {
+                        flex-wrap: wrap !important;
+                        white-space: normal !important;
+                        justify-content: center !important;
+                        text-align: center !important;
+                        min-width: 0 !important;
+                    }
+                    .ieb-org-title {
+                        white-space: normal !important;
                     }
                 }
                 @media (max-width: 768px) {
@@ -643,6 +659,11 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                         padding-top: 75px !important;
                         padding-bottom: 20px !important;
                         overflow: visible !important;
+                    }
+                    #hero .container {
+                        padding: 0 16px !important;
+                        max-width: 100% !important;
+                        box-sizing: border-box !important;
                     }
                     .hero-content {
                         gap: 0.9rem !important;
@@ -666,30 +687,46 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                     }
                     /* text-4xl equivalent (~2.25rem) on tablet */
                     .hero-name-h1 {
-                        font-size: clamp(1.5rem, 5.5vw, 2.3rem) !important;
+                        font-size: clamp(1.4rem, 5vw, 2.2rem) !important;
                         line-height: 1.18 !important;
                         white-space: nowrap !important;
+                        max-width: 100% !important;
+                        box-sizing: border-box !important;
                         padding: 3px 14px !important;
                     }
                     .ieb-hero-badge {
                         padding: 7px 14px !important;
                         gap: 7px !important;
                         border-radius: 16px !important;
+                        width: fit-content !important;
+                        max-width: 100% !important;
+                        justify-content: center !important;
                     }
                     .ieb-hero-text {
                         font-size: 0.82rem !important;
                         gap: 4px 8px !important;
                     }
+                    .ieb-meta-group {
+                        flex-wrap: wrap !important;
+                        justify-content: center !important;
+                        white-space: normal !important;
+                    }
                     .ieb-hero-logo { width: 20px !important; height: 20px !important; }
                     .ieb-status-dot { width: 6px !important; height: 6px !important; }
                     .hero-roles-anim {
                         font-size: 0.95rem !important;
-                        max-width: 92% !important;
+                        max-width: 100% !important;
+                        width: 100% !important;
                         min-height: 28px !important;
                     }
                     .hero-bio-line {
                         font-size: 0.92rem !important;
-                        max-width: 92% !important;
+                        max-width: 100% !important;
+                        width: 100% !important;
+                        padding: 0 4px !important;
+                        box-sizing: border-box !important;
+                        white-space: normal !important;
+                        overflow-wrap: break-word !important;
                     }
                     .hero-btns { 
                         flex-direction: column !important; 
@@ -709,19 +746,20 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                 /* text-3xl equivalent (~1.875rem) on mobile, still single line */
                 @media (max-width: 520px) {
                     .hero-name-h1 {
-                        font-size: clamp(1.2rem, 5.2vw, 1.75rem) !important;
+                        font-size: clamp(1.1rem, 4.9vw, 1.65rem) !important;
                         white-space: nowrap !important;
                         padding: 3px 10px !important;
                     }
                     .ieb-hero-badge {
-                        font-size: 0.75rem !important;
-                        padding: 6px 10px !important;
-                        border-radius: 12px !important;
-                        gap: 5px !important;
+                        font-size: 0.74rem !important;
+                        padding: 7px 12px !important;
+                        border-radius: 14px !important;
+                        gap: 6px !important;
                     }
                     .ieb-hero-text {
-                        font-size: 0.75rem !important;
+                        font-size: 0.74rem !important;
                         gap: 3px 6px !important;
+                        line-height: 1.35 !important;
                     }
                     .ieb-tooltip {
                         white-space: normal !important;
@@ -730,14 +768,18 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                         text-align: center !important;
                         font-size: 0.72rem !important;
                         padding: 6px 10px !important;
-                    }                }
+                    }
+                }
                 @media (max-width: 380px) {
                     .hero-name-h1 {
-                        font-size: clamp(1.05rem, 5.3vw, 1.2rem) !important;
+                        font-size: clamp(0.98rem, 4.8vw, 1.15rem) !important;
                         white-space: nowrap !important;
                     }
                     .ieb-hero-text {
-                        font-size: 0.7rem !important;
+                        font-size: 0.69rem !important;
+                    }
+                    .hero-bio-line {
+                        font-size: 0.85rem !important;
                     }
                 }
                 @media (max-height: 720px) {

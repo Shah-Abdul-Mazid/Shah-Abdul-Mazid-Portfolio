@@ -19,6 +19,8 @@ const HomePage = () => {
       <FloatingContactForm />
       <style>{`
         .home-page-app {
+          width: 100%;
+          max-width: 100vw;
           height: 100vh;
           height: -webkit-fill-available;
           height: 100dvh;
@@ -31,13 +33,26 @@ const HomePage = () => {
           position: relative;
         }
         .home-main-content {
+          width: 100%;
+          max-width: 100%;
           flex: 1;
           min-height: 0;
           display: flex;
           flex-direction: column;
           justify-content: center;
           align-items: center;
-          overflow: hidden;
+          overflow-x: hidden;
+          overflow-y: hidden;
+          box-sizing: border-box;
+        }
+        @media (max-width: 768px) {
+          .home-page-app {
+            overflow-y: auto;
+            overflow-x: hidden;
+          }
+          .home-main-content {
+            overflow-y: visible;
+          }
         }
       `}</style>
     </div>
