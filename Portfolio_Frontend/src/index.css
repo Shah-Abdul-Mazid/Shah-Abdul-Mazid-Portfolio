@@ -55,6 +55,8 @@ body {
 #root, .app {
     background-color: transparent !important;
     min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
 }
 
 
@@ -157,6 +159,19 @@ body {
 html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Reduced-motion accessibility & mobile battery savings */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* Safe area support for iOS notches */

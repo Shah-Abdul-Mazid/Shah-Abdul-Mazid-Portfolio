@@ -478,6 +478,8 @@ export const InlineAudioWaveform: React.FC<InlineAudioWaveformProps> = ({
                     font-size: 0.66rem;
                     color: rgba(148,163,184,0.85);
                     letter-spacing: 0.5px;
+                    white-space: nowrap;
+                    flex-shrink: 0;
                 }
                 html.light-mode .eng-freq-tag { color: #475569; }
                 .freq-text { font-weight: 600; color: #38bdf8; }
@@ -551,14 +553,20 @@ export const InlineAudioWaveform: React.FC<InlineAudioWaveformProps> = ({
 
                 /* Mobile */
                 @media (max-width: 680px) {
-                    .eng-waveform-wrapper { gap: 8px; padding: 3px 12px; }
+                    .eng-waveform-wrapper { gap: 8px; padding: 3px 12px; max-width: 100%; box-sizing: border-box; }
                     .eng-trackline { width: 14px; }
-                    .eng-dsp-track { width: 150px; gap: 1.5px; }
+                    .eng-dsp-track { width: 140px; gap: 1.5px; }
                     .eng-freq-tag  { font-size: 0.58rem; }
                     .avm-dialog    { padding: 28px 24px 24px; }
                     .avm-title     { font-size: 1.1rem; }
                     .avm-actions   { flex-direction: column; }
                     .avm-btn       { width: 100%; }
+                }
+                @media (max-width: 400px) {
+                    .eng-waveform-wrapper { gap: 5px; padding: 3px 8px; }
+                    .eng-trackline { width: 8px; }
+                    .eng-dsp-track { width: 96px; gap: 1.5px; }
+                    .eng-freq-tag  { font-size: 0.54rem; letter-spacing: 0.2px; }
                 }
             `}</style>
         </>

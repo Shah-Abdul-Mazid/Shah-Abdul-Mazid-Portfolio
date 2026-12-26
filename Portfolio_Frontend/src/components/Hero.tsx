@@ -231,6 +231,7 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                     gap: 12px; 
                     background: rgba(13, 13, 18, 0.6); 
                     backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
                     border: 1px solid rgba(255, 255, 255, 0.1);
                     padding: 5px 6px 5px 18px;
                     border-radius: 100px;
@@ -302,6 +303,7 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                     font-size: 0.8rem; 
                     font-weight: 600; 
                     backdrop-filter: blur(12px); 
+                    -webkit-backdrop-filter: blur(12px);
                 }
 
                 /* 1. Main Headline — balanced, professional, text-3xl→text-5xl scale (desktop ~2rem–2.6rem) */
@@ -365,15 +367,16 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                     transform: translateY(-1px);
                 }
                 .ieb-hero-logo {
-                    width: 24px;
-                    height: 24px;
-                    object-fit: contain;
+                    width: 32px;
+                    height: 32px;
+                    object-fit: cover;
                     border-radius: 50%;
                     background: #ffffff;
-                    padding: 2px;
+                    padding: 0;
+                    display: block;
                     flex-shrink: 0;
                     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-                    border: 1.5px solid rgba(251, 191, 36, 0.65);
+                    border: 1.5px solid rgba(251, 191, 36, 0.75);
                 }
                 .ieb-status-dot {
                     width: 7px;
@@ -711,7 +714,7 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                         justify-content: center !important;
                         white-space: normal !important;
                     }
-                    .ieb-hero-logo { width: 20px !important; height: 20px !important; }
+                    .ieb-hero-logo { width: 28px !important; height: 28px !important; }
                     .ieb-status-dot { width: 6px !important; height: 6px !important; }
                     .hero-roles-anim {
                         font-size: 0.95rem !important;
@@ -772,8 +775,13 @@ const Hero = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =>
                 }
                 @media (max-width: 380px) {
                     .hero-name-h1 {
-                        font-size: clamp(0.98rem, 4.8vw, 1.15rem) !important;
+                        font-size: clamp(0.95rem, 4.7vw, 1.15rem) !important;
                         white-space: nowrap !important;
+                        padding: 3px 8px !important;
+                    }
+                    .ieb-hero-logo {
+                        width: 26px !important;
+                        height: 26px !important;
                     }
                     .ieb-hero-text {
                         font-size: 0.69rem !important;

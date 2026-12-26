@@ -29,7 +29,7 @@ export default defineConfig({
             urlPattern: ({ request }: { request: Request }) => request.mode === 'navigate',
             handler: 'NetworkFirst' as const,
             options: {
-              cacheName: 'pages-cache-v2',
+              cacheName: 'pages-cache-v3',
               networkTimeoutSeconds: 5,
             },
           },

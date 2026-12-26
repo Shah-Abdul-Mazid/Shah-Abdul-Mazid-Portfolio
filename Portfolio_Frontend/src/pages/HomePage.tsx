@@ -21,12 +21,10 @@ const HomePage = () => {
         .home-page-app {
           width: 100%;
           max-width: 100vw;
-          height: 100vh;
-          height: -webkit-fill-available;
-          height: 100dvh;
-          max-height: 100vh;
-          max-height: 100dvh;
-          overflow: hidden;
+          min-height: 100vh;
+          min-height: 100svh;
+          min-height: 100dvh;
+          overflow-x: hidden;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
@@ -42,17 +40,7 @@ const HomePage = () => {
           justify-content: center;
           align-items: center;
           overflow-x: hidden;
-          overflow-y: hidden;
           box-sizing: border-box;
-        }
-        @media (max-width: 768px) {
-          .home-page-app {
-            overflow-y: auto;
-            overflow-x: hidden;
-          }
-          .home-main-content {
-            overflow-y: visible;
-          }
         }
       `}</style>
     </div>

@@ -68,7 +68,9 @@ const Footer = () => {
 
                 .footer-inner {
                     width: 100%;
-                    padding: 0 3%;
+                    padding: 0 max(16px, 3%);
+                    padding-left: max(16px, env(safe-area-inset-left, 16px));
+                    padding-right: max(16px, env(safe-area-inset-right, 16px));
                     box-sizing: border-box;
                 }
 
@@ -81,6 +83,7 @@ const Footer = () => {
                     align-items: center;
                     justify-content: space-between;
                     padding: 10px 0;
+                    padding-bottom: max(10px, env(safe-area-inset-bottom, 10px));
                     gap: 1rem;
                     flex-wrap: wrap;
                 }
@@ -93,6 +96,7 @@ const Footer = () => {
                     color: var(--text-secondary, rgba(180, 185, 220, 0.75));
                     font-weight: 500;
                     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+                    max-width: 100%;
                 }
                 html.light-mode .footer-copy {
                     text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
@@ -101,7 +105,9 @@ const Footer = () => {
                 .footer-socials {
                     display: flex;
                     align-items: center;
+                    flex-wrap: nowrap;
                     gap: 10px;
+                    flex-shrink: 0;
                 }
 
                 .footer-social-icon {
@@ -110,6 +116,7 @@ const Footer = () => {
                     justify-content: center;
                     width: 36px;
                     height: 36px;
+                    flex-shrink: 0;
                     border-radius: 8px;
                     color: var(--text-secondary, rgba(180, 185, 220, 0.75));
                     background: rgba(15, 23, 42, 0.4);
@@ -129,12 +136,26 @@ const Footer = () => {
                     transform: translateY(-2px);
                 }
 
-                @media (max-width: 600px) {
+                @media (max-width: 1023px) and (min-width: 768px) {
+                    .footer-bottom {
+                        padding-right: 76px;
+                    }
+                }
+
+                @media (max-width: 767px) {
                     .footer-bottom {
                         flex-direction: column;
                         align-items: flex-start;
-                        padding: 20px 0;
-                        gap: 14px;
+                        padding: 14px 72px max(16px, env(safe-area-inset-bottom, 16px)) 0;
+                        gap: 12px;
+                    }
+                    .footer-copy {
+                        font-size: 0.72rem;
+                        letter-spacing: 0.06em;
+                        line-height: 1.45;
+                    }
+                    .footer-socials {
+                        gap: 10px;
                     }
                 }
             `}</style>

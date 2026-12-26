@@ -421,8 +421,17 @@ const FloatingContactForm = () => {
                 .submit-btn.error { background: #ef4444; }
                 .submit-btn:disabled { cursor: not-allowed; opacity: 0.8; }
 
-                @media (max-width: 480px) {
-                    .floating-container { bottom: 20px; right: 16px; }
+                @media (max-width: 1023px) and (min-width: 768px) {
+                    .floating-container {
+                        bottom: max(18px, env(safe-area-inset-bottom, 18px));
+                        right: max(18px, env(safe-area-inset-right, 18px));
+                    }
+                }
+                @media (max-width: 767px) {
+                    .floating-container {
+                        bottom: max(16px, env(safe-area-inset-bottom, 16px));
+                        right: max(16px, env(safe-area-inset-right, 16px));
+                    }
                     .form-drawer { width: calc(100vw - 32px); right: 0; bottom: 70px; max-height: calc(100dvh - 100px); }
                     .form-drawer.chat-layout { width: calc(100vw - 32px); }
                 }
