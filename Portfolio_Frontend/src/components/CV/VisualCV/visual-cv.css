@@ -1,12 +1,10 @@
 ﻿/* =========================================================
    VISUAL CV (VERSION 2) — Pixel-accurate to Overleaf LaTeX
-   Standard A4 Dimensions: 210mm x 297mm (strictly enforced)
-   Page Margins: top=10mm, bottom=10mm, left=11mm, right=11mm
+   Standard A4 Dimensions: 210mm x 297mm
+   Page Margins: 0.5cm equal on all four sides (top, right, bottom, left)
    Column Separation: 7mm (matching LaTeX \columnsep=7mm)
    Font: Fira Sans (matching LaTeX FiraSans package)
    Colors: navy #243B5A, blue #2F527F, lightblue #EEF3F8
-   Full top-to-bottom A4 fill on both Page 1 & Page 2
-   Balanced baselines across left and right columns
    ========================================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
@@ -32,24 +30,23 @@
   width: 100%;
 }
 
-/* ── Individual A4 Page — Strictly 210mm x 297mm ── */
+/* ── Individual A4 Page — 210mm x 297mm with exact 0.5cm margins on all 4 sides ── */
 .v2-page {
   width: 210mm;
   min-width: 210mm;
   max-width: 210mm;
-  height: 297mm;
   min-height: 297mm;
-  max-height: 297mm;
+  height: auto;
   box-sizing: border-box;
-  padding: 10mm 10mm;
+  padding: 0.5cm;
   background: var(--v2-bg);
   color: var(--v2-text);
   font-family: var(--v2-font);
   font-size: 8.6pt;
-  line-height: 1.34;
+  line-height: 1.32;
   position: relative;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.16);
-  overflow: hidden;
+  overflow: visible;
 }
 
 /* ── Two-column layout — strictly symmetrical 50/50 grid ── */
@@ -99,13 +96,15 @@
 #cv-page-1 .v2-header-band {
   background: var(--v2-primary);
   color: #ffffff;
-  padding: 4.2mm 5.5mm;
+  padding: 4mm 5.2mm;
   display: flex;
   justify-content: space-between;
   align-items: center;
   box-sizing: border-box;
-  margin-bottom: 2.8mm;
+  margin-bottom: 2.2mm;
   border-radius: 1px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 #cv-page-1 .v2-header-info {
@@ -185,15 +184,15 @@
 
 /* Professional Summary */
 #cv-page-1 .v2-sec-summary {
-  margin-top: 2.4mm;
-  margin-bottom: 1.3mm;
+  margin-top: 2mm;
+  margin-bottom: 1.1mm;
 }
 
 #cv-page-1 .v2-summary-text {
-  font-size: 8.8pt;
+  font-size: 8.65pt;
   color: var(--v2-text);
-  line-height: 1.38;
-  margin: 0 0 2.8mm 0;
+  line-height: 1.34;
+  margin: 0 0 2.2mm 0;
   text-align: justify;
 }
 
@@ -209,18 +208,20 @@
 }
 
 #cv-page-1 .v2-col-left .v2-sec-block:not(:first-child) {
-  margin-top: 7.5mm;
+  margin-top: 4.5mm;
 }
 
 #cv-page-1 .v2-lang-block {
-  margin-top: auto !important;
+  margin-top: 4.5mm;
 }
 
 #cv-page-1 .v2-skill-entry {
-  font-size: 8.6pt;
-  margin-bottom: 3.2mm;
-  line-height: 1.35;
+  font-size: 8.5pt;
+  margin-bottom: 2.4mm;
+  line-height: 1.32;
   color: var(--v2-text);
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 #cv-page-1 .v2-skill-entry b {
@@ -229,7 +230,9 @@
 }
 
 #cv-page-1 .v2-edu-item {
-  margin-bottom: 4.3mm;
+  margin-bottom: 3.2mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 #cv-page-1 .v2-edu-item:last-child {
@@ -286,20 +289,22 @@
 
 /* Page 1 Right Column */
 #cv-page-1 .v2-col-right .v2-sec-block:not(:first-child) {
-  margin-top: 3.2mm;
+  margin-top: 2.6mm;
 }
 
 #cv-page-1 .v2-ul {
-  margin: 0.6mm 0 0 4.5mm;
+  margin: 0.5mm 0 0 4.5mm;
   padding: 0;
   list-style: disc;
 }
 
 #cv-page-1 .v2-ul li {
-  font-size: 8.6pt;
-  margin-bottom: 1.3mm;
-  line-height: 1.32;
+  font-size: 8.5pt;
+  margin-bottom: 1.1mm;
+  line-height: 1.3;
   color: var(--v2-text);
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 #cv-page-1 .v2-ul li:last-child {
@@ -307,10 +312,12 @@
 }
 
 #cv-page-1 .v2-focus-item {
-  font-size: 8.6pt;
-  margin-bottom: 1.5mm;
-  line-height: 1.32;
+  font-size: 8.5pt;
+  margin-bottom: 1.2mm;
+  line-height: 1.3;
   color: var(--v2-text);
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 #cv-page-1 .v2-focus-item:last-child {
@@ -318,10 +325,12 @@
 }
 
 #cv-page-1 .v2-col-right .v2-skill-entry {
-  font-size: 8.6pt;
-  margin-bottom: 2.5mm;
-  line-height: 1.34;
+  font-size: 8.5pt;
+  margin-bottom: 2.1mm;
+  line-height: 1.32;
   color: var(--v2-text);
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 #cv-page-1 .v2-col-right .v2-skill-entry:last-child {
@@ -692,11 +701,11 @@
   .v2-page {
     width: 100%;
     min-width: unset;
-    max-width: unset;
+    max-width: 210mm;
     height: auto;
     min-height: unset;
     max-height: unset;
-    padding: 6mm 5mm;
+    padding: 0.5cm;
     font-size: 8pt;
     overflow: visible;
   }
@@ -705,7 +714,7 @@
   #cv-page-1 .v2-subtitle { font-size: 10pt; }
 
   .v2-two-col {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 0;
   }
 
@@ -759,7 +768,7 @@
 /* ── Print & PDF Export Fidelity ── */
 @page {
   size: A4 portrait;
-  margin: 0;
+  margin: 0.5cm;
 }
 
 @media print {
@@ -768,19 +777,47 @@
     print-color-adjust: exact !important;
   }
 
+  html,
   body {
     margin: 0 !important;
     padding: 0 !important;
     background: #ffffff !important;
   }
 
+  .v2-no-print,
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  .v2-print-shell,
+  .v2-print-main,
+  .v2-print-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    min-height: 0 !important;
+  }
+
   .v2-cv-container {
     gap: 0 !important;
+    width: 100% !important;
   }
 
   .v2-page {
-    box-shadow: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
     margin: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
     page-break-after: always;
     break-after: page;
   }
@@ -795,7 +832,14 @@
   .v2-pub-item,
   .v2-edu-item,
   .v2-cert-item,
-  .v2-ref-item {
+  .v2-ref-item,
+  .v2-skill-entry,
+  .v2-lang-entry,
+  .v2-focus-item,
+  .v2-comp-item,
+  .v2-profile-item,
+  .v2-highlight-item,
+  .v2-ul li {
     break-inside: avoid;
     page-break-inside: avoid;
   }

@@ -157,13 +157,13 @@ export const VisualResumePage: React.FC = () => {
     };
 
     return (
-        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-color)' }}>
+        <div className="v2-print-shell" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-color)' }}>
             <Header />
-            <main style={{ paddingTop: '100px', flex: 1, paddingBottom: '60px' }}>
-                <div className="container" style={{ maxWidth: '900px', margin: '0 auto', padding: '0 20px' }}>
+            <main className="v2-print-main" style={{ paddingTop: '100px', flex: 1, paddingBottom: '60px' }}>
+                <div className="container v2-print-container" style={{ maxWidth: '900px', margin: '0 auto', padding: '0 20px' }}>
 
                     {/* ── Top Action Toolbar ── */}
-                    <div style={{
+                    <div className="v2-no-print" style={{
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
