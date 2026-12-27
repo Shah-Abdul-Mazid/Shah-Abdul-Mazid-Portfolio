@@ -108,7 +108,6 @@ export interface CVData {
     education: CVEducationItem[];
     languages: { name: string; proficiency: string }[];
     toolsAndPlatforms: CVSkillCategory[];
-    achievements: string[];
     keyAchievements: CVAchievementItem[];
     highlights: CVHighlightItem[];
     researchInterests: string[];
@@ -193,13 +192,6 @@ export const cvData: CVData = {
         { category: "Deployment", items: ["Hugging Face Hub", "AWS SageMaker", "Docker Hub", "Streamlit Cloud"] },
         { category: "Dev Tools", items: ["VS Code", "Git", "GitHub", "Jupyter", "Google Colab", "Linux/Ubuntu"] },
         { category: "APIs & Integrations", items: ["OpenAI API", "Google Maps", "Stripe", "Google Sheets", "Anthropic API"] },
-    ],
-    achievements: [
-        "Published 2 papers in agricultural AI and medical imaging (IEEE ICCIT 2025, Springer ICIDA 2026).",
-        "Built an enterprise RAG platform processing 10,000+ documents with 95%+ accuracy, alongside multi-agent workflow systems.",
-        "Developed a real-world vehicle detection system for Bangladesh traffic conditions and medical imaging models.",
-        "Delivered production ML/AI systems with backend APIs and n8n workflows connecting AI models, APIs, and external services.",
-        "Earned 17+ IBM and AWS certifications across AI/ML specializations.",
     ],
     keyAchievements: [
         {
