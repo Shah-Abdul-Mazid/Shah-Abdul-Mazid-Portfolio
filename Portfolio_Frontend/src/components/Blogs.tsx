@@ -1,4 +1,5 @@
 import { usePortfolio } from '../context/PortfolioContext';
+import GradientTitle from './GradientTitle';
 import { ExternalLink } from 'lucide-react';
 
 const Blogs = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) => {
@@ -14,7 +15,7 @@ const Blogs = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =
                     <span className="subtitle">{data.sections?.blogs?.subtitle || 'Writing'}</span>
                     <h2>
                         {data.sections?.blogs?.title ? (
-                            <span dangerouslySetInnerHTML={{ __html: data.sections.blogs.title.replace(/(\S+)$/, '<span class="gradient-text">$1</span>') }} />
+                            <GradientTitle text={data.sections.blogs.title} />
                         ) : (
                             <>Recent <span className="gradient-text">Blog Posts</span></>
                         )}

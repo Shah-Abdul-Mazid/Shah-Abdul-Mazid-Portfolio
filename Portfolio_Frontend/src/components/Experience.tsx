@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { usePortfolio, resolveUrl } from '../context/PortfolioContext';
+import GradientTitle from './GradientTitle';
 import { FileText, ExternalLink, Link as LinkIcon } from 'lucide-react';
 import { isImageUrl, isPdfUrl, getPdfViewerUrl } from '../utils/filePreview';
 
@@ -16,7 +17,7 @@ const Experience = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void
                     <span className="subtitle">{data.sections?.experience?.subtitle || 'Achievements'}</span>
                     <h2>
                         {data.sections?.experience?.title ? (
-                            <span dangerouslySetInnerHTML={{ __html: data.sections.experience.title.replace(/(\S+)$/, '<span class="gradient-text">$1</span>') }} />
+                            <GradientTitle text={data.sections.experience.title} />
                         ) : (
                             <>Hackathons & <span className="gradient-text">Competitions</span></>
                         )}

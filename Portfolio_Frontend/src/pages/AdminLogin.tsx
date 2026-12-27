@@ -9,9 +9,15 @@ const AdminLogin = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (localStorage.getItem('admin_auth') === 'true') {
-            navigate('/admin/dashboard');
-        }
+        let active = true;
+        fetch('/api/admin/me', { credentials: 'include' })
+            .then(res => {
+                if (active && res.ok) {
+                    navigate('/admin/dashboard');
+                }
+            })
+            .catch(() => {});
+        return () => { active = false; };
     }, [navigate]);
 
     const [loading, setLoading] = useState(false);
@@ -25,12 +31,11 @@ const AdminLogin = () => {
             const res = await fetch('/api/admin/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
                 body: JSON.stringify({ email: username, password })
             });
             const result = await res.json();
             if (res.ok && result.success) {
-                localStorage.setItem('admin_auth', 'true');
-                localStorage.setItem('admin_token', result.token);
                 navigate('/admin/dashboard');
             } else {
                 setError(result.detail || 'Invalid admin email or password.');

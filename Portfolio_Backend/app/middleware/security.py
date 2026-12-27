@@ -24,6 +24,11 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         self.rules = [
             # Strict protection against login brute-forcing: 5 attempts per 5 minutes
             ("/api/admin/login", "POST", 5, 300),
+            # Strict protection on admin registration: 3 attempts per hour
+            ("/api/admin/register", "POST", 3, 3600),
+            # Admin write endpoints
+            ("/api/cv", "PUT", 30, 60),
+            ("/api/portfolio", "POST", 30, 60),
             # Strict protection against contact form spam: 5 submissions per 10 minutes
             ("/api/messages", "POST", 5, 600),
             # SSRF / Scraping protection: 30 requests per minute
@@ -136,10 +141,14 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         # Prevent MIME type sniffing
         headers["X-Content-Type-Options"] = "nosniff"
         # Prevent Clickjacking
-        headers["X-Frame-Options"] = "SAMEORIGIN"
+        headers["X-Frame-Options"] = "DENY"
         # Enable browser XSS filtering
         headers["X-XSS-Protection"] = "1; mode=block"
         # Protect referrer privacy
         headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         # Restrict dangerous device permissions
         headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=()"
+        # Strict CSP for API responses
+        headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+        # Enforce HTTPS in production
+        headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle, Loader2, MessageCircle } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import GradientTitle from './GradientTitle';
 
 
 const Contact = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) => {
@@ -47,7 +48,7 @@ const Contact = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void })
                     <span className="subtitle">{data.sections?.contact?.subtitle || 'Contact'}</span>
                     <h2>
                         {data.sections?.contact?.title ? (
-                            <span dangerouslySetInnerHTML={{ __html: data.sections.contact.title.replace(/(\S+)$/, '<span class="gradient-text">$1</span>') }} />
+                            <GradientTitle text={data.sections.contact.title} />
                         ) : (
                             <>Let's Start a <span className="gradient-text">Conversation</span></>
                         )}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { usePortfolio, resolveUrl } from '../context/PortfolioContext';
+import GradientTitle from './GradientTitle';
 import type { ProjectItem } from '../context/PortfolioContext';
 import {
     ExternalLink,
@@ -453,14 +454,7 @@ const Projects = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }
                 <div className="projects-header fade-in" ref={addToRefs}>
                     <h2 className="projects-title">
                         {data.sections?.projects?.title ? (
-                            <span
-                                dangerouslySetInnerHTML={{
-                                    __html: data.sections.projects.title.replace(
-                                        /(\S+)$/,
-                                        '<span class="gradient-text">$1</span>'
-                                    ),
-                                }}
-                            />
+                            <GradientTitle text={data.sections.projects.title} />
                         ) : (
                             <>
                                 Research <span className="gradient-text">Projects</span>

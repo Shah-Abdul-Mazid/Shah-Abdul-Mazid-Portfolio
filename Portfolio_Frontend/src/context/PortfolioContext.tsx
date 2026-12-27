@@ -1094,17 +1094,13 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
         localStorage.setItem('portfolio_data', JSON.stringify(sanitized));
         
         try {
-            console.log('ðŸ“¡ Syncing portfolio to backend MongoDB...');
-            const token = localStorage.getItem('admin_token');
-            const headers: Record<string, string> = {
-                'Content-Type': 'application/json',
-            };
-            if (token) {
-                headers['Authorization'] = `Bearer ${token}`;
-            }
+            console.log('📡 Syncing portfolio to backend MongoDB...');
             const res = await fetch('/api/portfolio', {
                 method: 'POST',
-                headers,
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                credentials: 'include',
                 body: JSON.stringify(sanitized)
             });
             if (res.ok) {

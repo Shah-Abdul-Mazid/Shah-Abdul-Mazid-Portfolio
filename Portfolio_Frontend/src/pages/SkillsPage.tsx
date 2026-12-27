@@ -5,6 +5,7 @@ import FloatingContactForm from '../components/FloatingContactForm';
 import IntelligenceMatrix from '../components/IntelligenceMatrix';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import { usePortfolio } from '../context/PortfolioContext';
+import GradientTitle from '../components/GradientTitle';
 
 const SkillsPage = () => {
   const { addToRefs } = useIntersectionObserver();
@@ -49,7 +50,7 @@ const SkillsPage = () => {
             </div>
             <h1 className="skills-page-title">
               {data.sections?.skills?.title ? (
-                <span dangerouslySetInnerHTML={{ __html: data.sections.skills.title.replace(/(\S+)$/, '<span class="gradient-text">$1</span>') }} />
+                <GradientTitle text={data.sections.skills.title} />
               ) : (
                 <>Core <span className="gradient-text">Expertise</span></>
               )}

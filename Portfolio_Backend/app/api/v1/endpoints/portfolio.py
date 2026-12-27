@@ -1,30 +1,92 @@
-﻿from fastapi import APIRouter, Depends, HTTPException, Body, BackgroundTasks
+﻿from fastapi import APIRouter, Depends, HTTPException, Body, BackgroundTasks, Request
 from app.db import get_database
 
 from jose import jwt
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from app.config import settings
 from datetime import datetime
+from urllib.parse import urlparse
+import hmac
 import os
 import logging
 
 router = APIRouter()
-security = HTTPBearer()
+security = HTTPBearer(auto_error=False)
 logger = logging.getLogger("portfolio-endpoint")
 
-def get_admin_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
-    """Verifies the JWT token from the Authorization header and enforces role authorization."""
-    token = credentials.credentials
+ALLOWED_CSRF_HOSTS = {
+    "localhost",
+    "127.0.0.1",
+    "shahabdulmazid.com",
+    "www.shahabdulmazid.com",
+    "shahabdulmazidezan.me",
+    "www.shahabdulmazidezan.me",
+    "shah-abdul-mazid.vercel.app",
+    "shah-abdul-mazid-portfolio.onrender.com",
+}
+
+
+def _is_allowed_origin(origin_or_referer: str) -> bool:
     try:
-        payload = jwt.decode(token, settings.JWT_SECRET, algorithms=["HS256"])
-        role = (payload.get("role") or "admin").lower()
-        if role not in ("admin", "superadmin", "superuser", "owner") and not payload.get("email"):
+        parsed = urlparse(origin_or_referer)
+        host = (parsed.hostname or "").lower()
+        if not host:
+            return False
+        if host in ALLOWED_CSRF_HOSTS:
+            return True
+        if host.endswith(".vercel.app") and "shah-abdul-mazid" in host:
+            return True
+        extra = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
+        for item in extra:
+            if (urlparse(item).hostname or "").lower() == host:
+                return True
+        return False
+    except Exception:
+        return False
+
+
+def get_admin_user(
+    request: Request,
+    credentials: HTTPAuthorizationCredentials = Depends(security),
+):
+    """
+    Verifies the admin session from HttpOnly cookie (preferred) or Bearer header,
+    enforces strict admin role authorization, and validates CSRF on mutating cookie requests.
+    """
+    cookie_token = request.cookies.get(settings.ADMIN_COOKIE_NAME)
+    bearer_token = credentials.credentials if credentials else None
+    token = cookie_token or bearer_token
+    used_cookie = bool(cookie_token)
+
+    if not token:
+        raise HTTPException(status_code=401, detail="Authentication required")
+
+    try:
+        payload = jwt.decode(token, settings.get_jwt_secret, algorithms=["HS256"])
+        role = str(payload.get("role") or "").lower()
+        if role not in ("admin", "superadmin", "superuser", "owner"):
             raise HTTPException(status_code=403, detail="Forbidden: Admin privileges required")
-        return payload
+        if not payload.get("email") or not payload.get("id"):
+            raise HTTPException(status_code=401, detail="Invalid session claims")
     except jwt.ExpiredSignatureError:
         raise HTTPException(status_code=401, detail="Session expired. Please log in again.")
+    except HTTPException:
+        raise
     except jwt.JWTError:
-        raise HTTPException(status_code=401, detail="Invalid token")
+        raise HTTPException(status_code=401, detail="Invalid authentication token")
+
+    # CSRF protection for cookie-authenticated state-changing requests
+    if used_cookie and request.method in ("POST", "PUT", "DELETE", "PATCH"):
+        origin = request.headers.get("origin") or request.headers.get("referer")
+        if not origin or not _is_allowed_origin(origin):
+            raise HTTPException(status_code=403, detail="CSRF validation failed: untrusted origin")
+
+        csrf_cookie = request.cookies.get(settings.CSRF_COOKIE_NAME) or ""
+        csrf_header = request.headers.get("x-csrf-token") or ""
+        if not csrf_cookie or not csrf_header or not hmac.compare_digest(csrf_cookie, csrf_header):
+            raise HTTPException(status_code=403, detail="CSRF validation failed: missing or invalid token")
+
+    return payload
 
 from app.utils.file_cleanup import extract_upload_paths, delete_upload_file
 import asyncio

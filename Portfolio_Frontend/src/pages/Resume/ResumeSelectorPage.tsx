@@ -2,9 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
-import { Sparkles, FileText, Layout, Download, Eye } from 'lucide-react';
+import { useCV } from '../../context/CVContext';
+import { Sparkles, FileText, Layout, Download, Eye, Loader } from 'lucide-react';
 
 export const ResumeSelectorPage: React.FC = () => {
+    const { isLoading, error, updatedAt } = useCV();
     return (
         <div className="resume-selector-page" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-color)' }}>
             <Header />
@@ -20,6 +22,21 @@ export const ResumeSelectorPage: React.FC = () => {
                         <p style={{ color: 'var(--text-secondary, #94a3b8)', fontSize: '1rem', maxWidth: '600px', margin: '0 auto' }}>
                             Select between the modern two-column Visual CV or the traditional single-column ATS CV. Both versions are fully independent and downloadable.
                         </p>
+                        {isLoading && (
+                            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginTop: '12px', fontSize: '0.82rem', color: '#60a5fa' }}>
+                                <Loader size={14} className="spin" /> Syncing latest CV data...
+                            </div>
+                        )}
+                        {!isLoading && error && (
+                            <div style={{ marginTop: '12px', fontSize: '0.82rem', color: '#f59e0b' }}>
+                                Live CV sync unavailable — displaying cached version.
+                            </div>
+                        )}
+                        {!isLoading && !error && updatedAt && (
+                            <div style={{ marginTop: '10px', fontSize: '0.78rem', color: '#64748b' }}>
+                                Last updated: {new Date(updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                            </div>
+                        )}
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '28px', maxWidth: '850px', margin: '0 auto' }}>

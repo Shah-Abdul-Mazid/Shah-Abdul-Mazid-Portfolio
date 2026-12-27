@@ -79,20 +79,29 @@ export function getActiveBackendBase(): string {
 }
 
 /**
- * Clone request options so they can be safely re-used on fallback retry.
+ * Read a cookie value by name (used for double-submit CSRF token).
+ */
+function getCookie(name: string): string | null {
+  if (typeof document === 'undefined') return null;
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = document.cookie.match(new RegExp(`(?:^|; )${escaped}=([^;]*)`));
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+/**
+ * Clone request options, inject credentials: 'include' and X-CSRF-Token for mutating calls.
  */
 function cloneOptions(options?: RequestInit): RequestInit {
-  if (!options) return {};
-  const cloned: RequestInit = { ...options };
-  if (options.headers) {
-    if (options.headers instanceof Headers) {
-      cloned.headers = new Headers(options.headers);
-    } else if (Array.isArray(options.headers)) {
-      cloned.headers = [...options.headers];
-    } else {
-      cloned.headers = { ...options.headers };
+  const cloned: RequestInit = { ...(options || {}), credentials: 'include' };
+  const headers = new Headers(options?.headers || {});
+  const method = (cloned.method || 'GET').toUpperCase();
+  if (['POST', 'PUT', 'DELETE', 'PATCH'].includes(method)) {
+    const csrf = getCookie('csrf_token');
+    if (csrf && !headers.has('X-CSRF-Token')) {
+      headers.set('X-CSRF-Token', csrf);
     }
   }
+  cloned.headers = headers;
   return cloned;
 }
 
@@ -120,12 +129,24 @@ export async function apiFetch(input: RequestInfo | URL, init?: RequestInit): Pr
     apiPath = apiPath.substring(VERCEL_BASE.length);
   }
 
+  // Same-origin requirement for SameSite=Strict HttpOnly admin cookies & CV endpoints
+  const isAuthOrCv = apiPath.startsWith('/api/admin') || apiPath.startsWith('/api/cv') || apiPath === '/api/portfolio' || apiPath.startsWith('/api/messages') || apiPath.startsWith('/api/upload') || apiPath.startsWith('/api/analytics');
+  const isLocalOrVercel = typeof window !== 'undefined' && (
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1' ||
+    window.location.hostname.includes('shahabdulmazidezan.me') ||
+    window.location.hostname.includes('vercel.app')
+  );
+  if (isAuthOrCv && isLocalOrVercel) {
+    return originalFetch(apiPath, cloneOptions(init));
+  }
+
   // 1. If Render is already known to be suspended, route directly to Vercel
   if (isRenderSuspended()) {
     const isVercelDomain = typeof window !== 'undefined' && 
       (window.location.hostname.includes('shahabdulmazidezan.me') || window.location.hostname.includes('vercel.app'));
     const targetUrl = isVercelDomain ? apiPath : `${VERCEL_BASE}${apiPath}`;
-    return originalFetch(targetUrl, init);
+    return originalFetch(targetUrl, cloneOptions(init));
   }
 
   // 2. Render is presumed awake: Try Render with a 3.5s cold-start timeout

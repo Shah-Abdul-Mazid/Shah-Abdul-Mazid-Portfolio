@@ -21,6 +21,7 @@ const AdminLogin = lazy(() => import('./pages/AdminLogin'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 
 import { PortfolioProvider } from './context/PortfolioContext';
+import { CVProvider } from './context/CVContext';
 import { useVisitorTracker } from './hooks/useVisitorTracker';
 
 const BackendPassThrough = () => {
@@ -50,6 +51,7 @@ const TrackerWrapper = ({ children }: { children: React.ReactNode }) => {
 function App() {
     return (
         <PortfolioProvider>
+            <CVProvider>
             <BrowserRouter>
                 <TrackerWrapper>
                     <Suspense fallback={null}>
@@ -86,6 +88,7 @@ function App() {
                     <Analytics />
                 </TrackerWrapper>
             </BrowserRouter>
+            </CVProvider>
         </PortfolioProvider>
     );
 }

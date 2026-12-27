@@ -66,11 +66,8 @@ ${p.researchgate ? `- **ResearchGate:** ${p.researchgate}` : ''}
 ## 2. PROFESSIONAL SUMMARY
 ${data.summary}
 
-## 3. CORE HIGHLIGHTS & KEY METRICS
-${data.highlights.map(h => `- **${h.title}:** ${h.description}`).join('\n')}
-
-## 4. ACHIEVEMENTS & AWARDS
-${data.achievements.map(a => `- ${a}`).join('\n')}
+## 3. KEY ACHIEVEMENTS & HIGHLIGHTS
+${data.keyAchievements.map(a => `- ${a.label ? `**${a.label}:** ` : ''}${a.text}`).join('\n')}
 
 ## 5. TECHNICAL SKILLS & PROFICIENCIES
 ${data.skills.map(s => `- **${s.category}:** ${s.items.join(', ')}`).join('\n')}

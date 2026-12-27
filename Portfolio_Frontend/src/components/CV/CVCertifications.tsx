@@ -1,7 +1,8 @@
 import React from 'react';
-import { cvData } from '../../data/cvData';
+import { useCV } from '../../context/CVContext';
 
 export const CVCertifications: React.FC = () => {
+    const { cvData } = useCV();
     return (
         <section className="cv-section">
             <h3 className="cv-section-heading">Certifications</h3>

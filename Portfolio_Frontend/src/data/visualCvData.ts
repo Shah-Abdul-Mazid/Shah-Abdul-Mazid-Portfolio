@@ -5,7 +5,6 @@ import {
     type CVDetailedCertification,
     type CVEducationItem,
     type CVExperienceItem,
-    type CVHighlightItem,
     type CVMembershipItem,
     type CVProjectItem,
     type CVPublicationItem,
@@ -18,7 +17,6 @@ export type VisualCvPersonal = CVData['personal'];
 export type VisualCvSkill = CVSkillCategory;
 export type VisualCvEducation = CVEducationItem;
 export type VisualCvLanguage = { name: string; proficiency: string };
-export type VisualCvHighlight = CVHighlightItem;
 export type VisualCvAchievement = CVAchievementItem;
 export type VisualCvExperience = CVExperienceItem;
 export type VisualCvMembership = CVMembershipItem;
@@ -38,7 +36,6 @@ export interface VisualCvData {
     careerFocus: string[];
     toolsAndPlatforms: VisualCvSkill[];
     keyAchievements: VisualCvAchievement[];
-    highlights: VisualCvHighlight[];
     experience: VisualCvExperience[];
     memberships: VisualCvMembership[];
     projects: VisualCvProject[];
@@ -64,7 +61,6 @@ export const visualCvData: VisualCvData = {
     careerFocus: cvData.careerFocus,
     toolsAndPlatforms: cvData.toolsAndPlatforms,
     keyAchievements: cvData.keyAchievements,
-    highlights: cvData.highlights,
     experience: cvData.experience,
     memberships: cvData.memberships,
     projects: cvData.projects,

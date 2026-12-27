@@ -1,10 +1,11 @@
 import re
 import asyncio
+import secrets
 from typing import List, Optional
 from pydantic import BaseModel, Field
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from jose import jwt
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from app.db import get_database
 from app.config import settings
 from .portfolio import get_admin_user
@@ -23,10 +24,17 @@ class AdminRegisterRequest(BaseModel):
     email: str = Field(..., description="Administrator email address", example="admin@portfolio.com")
     password: str = Field(..., description="Administrator password (min 8 characters)", example="yourpassword")
 
+def _is_https_request(request: Request) -> bool:
+    proto = (request.headers.get("x-forwarded-proto") or request.url.scheme or "").lower()
+    return proto == "https" or settings.is_production
+
+
 # --- ROUTES: ADMIN AUTH ---
 @router.post("/login")
 async def login(
-    credentials: AdminLoginRequest, 
+    request: Request,
+    response: Response,
+    credentials: AdminLoginRequest,
     db=Depends(get_database),
 ):
     identifier = credentials.email.strip().lower()
@@ -84,24 +92,84 @@ async def login(
         raise HTTPException(status_code=401, detail="Invalid email/username or password")
     
     expire_delta = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
-    expire_time = datetime.utcnow() + expire_delta
-    
+    now = datetime.now(timezone.utc)
+    expire_time = now + expire_delta
+    max_age = int(expire_delta.total_seconds())
+    admin_role = str(admin.get("role") or "admin").lower()
+    admin_email = admin.get("email", identifier)
+
     token = jwt.encode(
         {
             "id": str(admin["_id"]),
-            "email": admin.get("email", identifier),
-            "role": admin.get("role", "admin"),
-            "exp": expire_time
+            "email": admin_email,
+            "role": admin_role,
+            "iat": int(now.timestamp()),
+            "exp": expire_time,
         },
-        settings.JWT_SECRET,
-        algorithm="HS256"
+        settings.get_jwt_secret,
+        algorithm="HS256",
     )
-    
+
+    csrf_token = secrets.token_urlsafe(32)
+    is_secure = _is_https_request(request)
+
+    response.set_cookie(
+        key=settings.ADMIN_COOKIE_NAME,
+        value=token,
+        httponly=True,
+        secure=is_secure,
+        samesite="strict",
+        max_age=max_age,
+        path="/",
+    )
+    response.set_cookie(
+        key=settings.CSRF_COOKIE_NAME,
+        value=csrf_token,
+        httponly=False,
+        secure=is_secure,
+        samesite="strict",
+        max_age=max_age,
+        path="/",
+    )
+
     return {
-        "success": True, 
-        "token": token, 
-        "expires_in": int(expire_delta.total_seconds()),
-        "admin": {"email": admin.get("email", identifier), "role": admin.get("role", "admin")}
+        "success": True,
+        "expires_in": max_age,
+        "csrf_token": csrf_token,
+        "admin": {"email": admin_email, "role": admin_role},
+    }
+
+
+@router.post("/logout")
+async def logout(request: Request, response: Response):
+    is_secure = _is_https_request(request)
+    response.delete_cookie(
+        key=settings.ADMIN_COOKIE_NAME,
+        path="/",
+        httponly=True,
+        secure=is_secure,
+        samesite="strict",
+    )
+    response.delete_cookie(
+        key=settings.CSRF_COOKIE_NAME,
+        path="/",
+        httponly=False,
+        secure=is_secure,
+        samesite="strict",
+    )
+    return {"success": True, "message": "Signed out successfully"}
+
+
+@router.get("/me")
+async def get_current_admin(admin=Depends(get_admin_user)):
+    return {
+        "success": True,
+        "authenticated": True,
+        "admin": {
+            "id": admin.get("id"),
+            "email": admin.get("email"),
+            "role": admin.get("role"),
+        },
     }
 
 @router.post("/register")

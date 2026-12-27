@@ -77,11 +77,6 @@ export interface CVProfileItem {
     text: string;
 }
 
-export interface CVHighlightItem {
-    title: string;
-    description: string;
-}
-
 export interface CVAchievementItem {
     label?: string;
     text: string;
@@ -109,7 +104,6 @@ export interface CVData {
     languages: { name: string; proficiency: string }[];
     toolsAndPlatforms: CVSkillCategory[];
     keyAchievements: CVAchievementItem[];
-    highlights: CVHighlightItem[];
     researchInterests: string[];
     careerFocus: string[];
     experience: CVExperienceItem[];
@@ -214,12 +208,6 @@ export const cvData: CVData = {
             label: "Certifications",
             text: "Earned 17+ IBM and AWS certifications across AI/ML specializations.",
         },
-    ],
-    highlights: [
-        { title: "Published Research", description: "2 publications in agricultural AI and medical imaging, including IEEE ICCIT 2025 and Springer ICIDA 2026." },
-        { title: "Generative AI & RAG", description: "Built enterprise document Q&A, retrieval-augmented, and multi-agent AI systems." },
-        { title: "End-to-End AI", description: "Developed ML systems spanning model development, backend integration, and production deployment." },
-        { title: "AI Automation", description: "Built n8n-based workflows integrating AI models, APIs, and external services." },
     ],
     researchInterests: [
         "Generative AI and Large Language Models",

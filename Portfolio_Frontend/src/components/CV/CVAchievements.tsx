@@ -1,14 +1,19 @@
 import React, { useMemo } from 'react';
-import { cvData } from '../../data/cvData';
+import { useCV } from '../../context/CVContext';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { getUpdatedAchievements } from '../../utils/buildAchievements';
 
 export const CVAchievements: React.FC = () => {
     const { data: portfolioData } = usePortfolio();
+    const { cvData } = useCV();
 
     const achievements = useMemo(() =>
-        getUpdatedAchievements(portfolioData?.papers, portfolioData?.certifications, cvData.achievements),
-        [portfolioData?.papers, portfolioData?.certifications]
+        getUpdatedAchievements(
+            portfolioData?.papers,
+            portfolioData?.certifications,
+            cvData.keyAchievements.map(a => a.text)
+        ),
+        [portfolioData?.papers, portfolioData?.certifications, cvData.keyAchievements]
     );
 
     return (

@@ -5,6 +5,7 @@ import Footer from '../../components/Footer';
 import ATSCV from '../../components/CV/ATSCV/ATSCV';
 import DownloadFileNameModal from '../../components/CV/DownloadFileNameModal';
 import { ArrowLeft, Download, Eye, FileDown, Loader, X } from 'lucide-react';
+import { useCV } from '../../context/CVContext';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 
@@ -127,6 +128,7 @@ async function generatePdfBlob(element: HTMLElement): Promise<Blob> {
 }
 
 export const ATSResumePage: React.FC = () => {
+    const { isLoading: cvLoading, error: cvError } = useCV();
     const [showPdfViewer, setShowPdfViewer] = useState(false);
     const [generating, setGenerating] = useState(false);
     const [showNameModal, setShowNameModal] = useState(false);
@@ -187,6 +189,8 @@ export const ATSResumePage: React.FC = () => {
                         <Link to="/resume" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#94a3b8', textDecoration: 'none', fontWeight: 600, fontSize: '0.85rem' }}>
                             <ArrowLeft size={16} /> Change Resume Version
                         </Link>
+                        {cvLoading && <span style={{ fontSize: '0.78rem', color: '#60a5fa' }}>Syncing live CV…</span>}
+                        {!cvLoading && cvError && <span style={{ fontSize: '0.78rem', color: '#f59e0b' }}>Using cached CV</span>}
                         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                             <button
                                 onClick={handleViewPdf}

@@ -6,6 +6,7 @@ import VisualCV from '../../components/CV/VisualCV/VisualCV';
 import DownloadFileNameModal from '../../components/CV/DownloadFileNameModal';
 import { ArrowLeft, FileDown, Loader, Download, Eye, X } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { useCV } from '../../context/CVContext';
 import { downloadUpdatedVisualCvTex } from '../../utils/latexSync';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
@@ -95,6 +96,7 @@ async function generateVisualPdfBlob(container: HTMLElement): Promise<Blob> {
 
 export const VisualResumePage: React.FC = () => {
     const { data: portfolioData } = usePortfolio();
+    const { isLoading: cvLoading, error: cvError } = useCV();
     const [generating, setGenerating] = useState(false);
     const [showNameModal, setShowNameModal] = useState(false);
     const [showPdfViewer, setShowPdfViewer] = useState(false);
@@ -179,6 +181,8 @@ export const VisualResumePage: React.FC = () => {
                         >
                             <ArrowLeft size={16} /> Change Resume Version
                         </Link>
+                        {cvLoading && <span style={{ fontSize: '0.78rem', color: '#60a5fa' }}>Syncing live CV…</span>}
+                        {!cvLoading && cvError && <span style={{ fontSize: '0.78rem', color: '#f59e0b' }}>Using cached CV</span>}
 
                         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                             {/* Preview PDF */}

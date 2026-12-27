@@ -1,8 +1,9 @@
 ﻿﻿﻿import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePortfolio } from '../context/PortfolioContext';
-import { Mail, Eye, Calendar, Phone, Trash2, Reply, Plus, Minus, Upload, Link as LinkIcon, CheckCircle, Users, Sparkles, CheckCircle2, ChevronDown, ChevronUp, Layers, MapPin, Monitor, Cpu, Search, X, Globe, ShieldCheck, Zap, User, GraduationCap, Briefcase, Rocket, ScrollText, Medal, BookOpen, Handshake, PenLine, Award, MessageSquare, Contact, ExternalLink, LogOut, Moon } from 'lucide-react';
+import { Mail, Eye, Calendar, Phone, Trash2, Reply, Plus, Minus, Upload, Link as LinkIcon, CheckCircle, Users, Sparkles, CheckCircle2, ChevronDown, ChevronUp, Layers, MapPin, Monitor, Cpu, Search, X, Globe, ShieldCheck, Zap, User, GraduationCap, Briefcase, Rocket, ScrollText, Medal, BookOpen, Handshake, PenLine, Award, MessageSquare, Contact, ExternalLink, LogOut, Moon, FileText } from 'lucide-react';
 import type { EducationItem, ExperienceItem, WorkItem, ProjectItem, PaperItem, SkillCategory } from '../context/PortfolioContext';
+import CVEditor from '../components/Admin/CVEditor';
 import './AdminDashboard.css';
 
 
@@ -71,17 +72,14 @@ const AdminDashboard = () => {
 
         setGeneratingIndex(index);
         try {
-            const token = localStorage.getItem('admin_token');
             const headers: Record<string, string> = {
                 'Content-Type': 'application/json',
             };
-            if (token) {
-                headers['Authorization'] = `Bearer ${token}`;
-            }
 
             const res = await fetch('/api/agent/generate-project', {
                 method: 'POST',
                 headers,
+                credentials: 'include',
                 body: JSON.stringify({
                     title: project.title,
                     desc: project.desc,
@@ -341,11 +339,20 @@ const AdminDashboard = () => {
     };
 
     useEffect(() => {
-        if (localStorage.getItem('admin_auth') !== 'true') {
-            navigate('/login/admin');
-        } else {
-            fetchRealTimeData();
-        }
+        let active = true;
+        fetch('/api/admin/me', { credentials: 'include' })
+            .then(res => {
+                if (!active) return;
+                if (!res.ok) {
+                    navigate('/login/admin');
+                } else {
+                    fetchRealTimeData();
+                }
+            })
+            .catch(() => {
+                if (active) navigate('/login/admin');
+            });
+        return () => { active = false; };
     }, [navigate]);
 
     // Sync editData when data changes (e.g. on mount)
@@ -355,14 +362,11 @@ const AdminDashboard = () => {
 
     const fetchRealTimeData = async () => {
         try {
-            const token = localStorage.getItem('admin_token');
-            const headers = { 'Authorization': `Bearer ${token}` };
-
             const fetchWithTimeout = async (url: string, options: any = {}, timeoutMs = 4500) => {
                 const controller = new AbortController();
                 const tid = setTimeout(() => controller.abort(), timeoutMs);
                 try {
-                    const res = await fetch(url, { ...options, signal: controller.signal });
+                    const res = await fetch(url, { credentials: 'include', ...options, signal: controller.signal });
                     clearTimeout(tid);
                     return res;
                 } catch (e) {
@@ -373,8 +377,8 @@ const AdminDashboard = () => {
 
             const [viewsRes, msgsRes, adminsRes, healthRes] = await Promise.allSettled([
                 fetchWithTimeout('/api/analytics'),
-                fetchWithTimeout('/api/messages', { headers }),
-                fetchWithTimeout('/api/admin/list', { headers }),
+                fetchWithTimeout('/api/messages'),
+                fetchWithTimeout('/api/admin/list'),
                 fetchWithTimeout('/api/health')
             ]);
 
@@ -429,12 +433,9 @@ const AdminDashboard = () => {
             if (!confirmed) return;
         }
         try {
-            const token = localStorage.getItem('admin_token');
             const res = await fetch(`/api/messages/${id}`, {
-                method: 'r',
-                headers: { 
-                    'Authorization': `Bearer ${token}` 
-                }
+                method: 'DELETE',
+                credentials: 'include',
             });
             if (res.ok) {
                 // Instantly remove from local state without requiring a full page refresh
@@ -489,9 +490,8 @@ const AdminDashboard = () => {
 
     const fetchVisitors = async () => {
         try {
-            const token = localStorage.getItem('admin_token');
             const res = await fetch('/api/analytics/visitors', {
-                headers: { 'Authorization': `Bearer ${token}` }
+                credentials: 'include',
             });
             if (res.ok) {
                 const data = await res.json();
@@ -518,9 +518,8 @@ const AdminDashboard = () => {
 
     const fetchDevices = async () => {
         try {
-            const token = localStorage.getItem('admin_token');
             const res = await fetch('/api/analytics/devices', {
-                headers: { 'Authorization': `Bearer ${token}` }
+                credentials: 'include',
             });
             if (res.ok) {
                 const data = await res.json();
@@ -572,12 +571,11 @@ const AdminDashboard = () => {
 
         const cleanMac = userMac.trim().toUpperCase();
         try {
-            const token = localStorage.getItem('admin_token');
             const res = await fetch('/api/analytics/set-canonical-mac', {
                 method: 'POST',
+                credentials: 'include',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify({
                     canonical_device_id: targetDeviceId || '',
@@ -606,10 +604,9 @@ const AdminDashboard = () => {
             return;
         }
         try {
-            const token = localStorage.getItem('admin_token');
             const res = await fetch('/api/analytics/clear', {
                 method: 'POST',
-                headers: { 'Authorization': `Bearer ${token}` }
+                credentials: 'include',
             });
             if (res.ok) {
                 setVisitors([]);
@@ -627,10 +624,9 @@ const AdminDashboard = () => {
 
     const handleDedupCleanup = async () => {
         try {
-            const token = localStorage.getItem('admin_token');
             const res = await fetch('/api/analytics/dedup-cleanup', {
                 method: 'POST',
-                headers: { 'Authorization': `Bearer ${token}` }
+                credentials: 'include',
             });
             if (res.ok) {
                 const result = await res.json();
@@ -657,9 +653,10 @@ const AdminDashboard = () => {
     }, [activeTab, isVisitorModalOpen]);
 
 
-    const handleLogout = () => {
-        localStorage.removeItem('admin_auth');
-        localStorage.removeItem('admin_token');
+    const handleLogout = async () => {
+        try {
+            await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' });
+        } catch {}
         navigate('/login/admin');
     };
     const handleHeroChange = (field: string, value: string) => {
@@ -1000,10 +997,9 @@ const AdminDashboard = () => {
                 const formData = new FormData();
                 formData.append('file', file);
 
-                const token = localStorage.getItem('admin_token') || '';
                 const res = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+                    credentials: 'include',
                     body: formData
                 });
 
@@ -1140,10 +1136,9 @@ const AdminDashboard = () => {
             try {
                 const formData = new FormData();
                 formData.append('file', file);
-                const token = localStorage.getItem('admin_token') || '';
                 const res = await fetch('/api/upload', { 
                     method: 'POST', 
-                    headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+                    credentials: 'include',
                     body: formData 
                 });
                 if (res.ok) {
@@ -1375,6 +1370,7 @@ const AdminDashboard = () => {
 
     const navItems = [
         { id: 'overview', icon: <Zap size={18} />, label: 'Dashboard' },
+        { id: 'cv', icon: <FileText size={18} />, label: 'Resume / CV' },
         { id: 'profile', icon: <User size={18} />, label: editData.sections?.about?.adminLabel || 'About' },
         { id: 'education', icon: <GraduationCap size={18} />, label: editData.sections?.education?.adminLabel || 'Education' },
         { id: 'work', icon: <Briefcase size={18} />, label: editData.sections?.work?.adminLabel || 'Work History' },
@@ -1501,6 +1497,7 @@ const AdminDashboard = () => {
             <main className="admin-main">
                 <div className="main-content-wrapper fade-in" key={activeTab}>
 
+                    {activeTab === 'cv' && <CVEditor />}
                     {activeTab === 'overview' && (
                         <div className="tab-pane">
                             <h2 className="pane-title">System Overview</h2>

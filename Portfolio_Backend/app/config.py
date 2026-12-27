@@ -1,6 +1,11 @@
 import os
+import secrets
+import logging
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import Optional
+
+_EPHEMERAL_JWT_SECRET = secrets.token_urlsafe(48)
+_config_logger = logging.getLogger("config")
 
 class Settings(BaseSettings):
     # App General info
@@ -9,8 +14,10 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "local"  # "local" = Ollama, "production" = Groq
     
     # Auth
-    JWT_SECRET: str = "secret"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 # 24 hours
+    JWT_SECRET: str = ""
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 12  # 12 hours
+    ADMIN_COOKIE_NAME: str = "admin_session"
+    CSRF_COOKIE_NAME: str = "csrf_token"
     
     # Databases — accept any common env-var name for the MongoDB URI
     ATLAS_URL: Optional[str] = None
@@ -60,6 +67,22 @@ class Settings(BaseSettings):
     def get_db_name(self) -> str:
         raw = self.atlas_DB_NAME or self.DB_NAME or os.getenv("atlas_DB_NAME") or "portfolio_data"
         return str(raw).strip().strip('\'"')
+
+    @property
+    def get_jwt_secret(self) -> str:
+        raw = (self.JWT_SECRET or os.getenv("JWT_SECRET") or "").strip()
+        if not raw or raw.lower() in ("secret", "changeme", "default", "dev"):
+            _config_logger.critical(
+                "JWT_SECRET is missing or weak! Using ephemeral per-process secret. "
+                "Set a strong 32+ char JWT_SECRET in production environment variables."
+            )
+            return _EPHEMERAL_JWT_SECRET
+        return raw
+
+    @property
+    def is_production(self) -> bool:
+        env = (self.ENVIRONMENT or os.getenv("ENVIRONMENT") or "").lower()
+        return env == "production" or bool(os.getenv("VERCEL")) or bool(os.getenv("RENDER"))
 
     @property
     def is_cloudinary_configured(self) -> bool:

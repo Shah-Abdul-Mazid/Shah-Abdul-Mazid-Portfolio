@@ -1,6 +1,6 @@
 ﻿import React, { useMemo } from 'react';
 import { MapPin, Mail, Phone, Linkedin, Github, GraduationCap, Globe } from 'lucide-react';
-import { visualCvData } from '../../../data/visualCvData';
+import { useCV, toVisualCvData } from '../../../context/CVContext';
 import { usePortfolio } from '../../../context/PortfolioContext';
 import { getUpdatedAchievements } from '../../../utils/buildAchievements';
 import './visual-cv.css';
@@ -31,6 +31,8 @@ const ResearchGateIcon: React.FC<{ size?: number }> = ({ size = 10 }) => (
 
 export const VisualCV: React.FC = () => {
     const { data: portfolioData } = usePortfolio();
+    const { cvData } = useCV();
+    const visualCvData = useMemo(() => toVisualCvData(cvData), [cvData]);
 
     const {
         personal,
@@ -39,7 +41,6 @@ export const VisualCV: React.FC = () => {
         education,
         languages,
         toolsAndPlatforms,
-        achievements,
         keyAchievements,
         researchInterests,
         careerFocus,
@@ -80,13 +81,13 @@ export const VisualCV: React.FC = () => {
         const updatedStrings = getUpdatedAchievements(
             portfolioData?.papers,
             portfolioData?.certifications,
-            achievements
+            keyAchievements.map(item => item.text)
         );
         return keyAchievements.map((item, idx) => ({
             label: item.label,
             text: updatedStrings[idx] ?? item.text,
         }));
-    }, [portfolioData?.papers, portfolioData?.certifications, achievements, keyAchievements]);
+    }, [portfolioData?.papers, portfolioData?.certifications, keyAchievements]);
 
     /* Split projects on Page 2: 1 in Left Column (matching PDF), 4 in Right Column */
     const leftProjects = useMemo(() => projects.slice(0, 1), [projects]);

@@ -1,9 +1,11 @@
 import React, { useMemo } from 'react';
-import { cvData, type CVPublicationItem } from '../../data/cvData';
+import type { CVPublicationItem } from '../../data/cvData';
+import { useCV } from '../../context/CVContext';
 import { usePortfolio } from '../../context/PortfolioContext';
 
 export const CVPublication: React.FC = () => {
     const { data: portfolioData } = usePortfolio();
+    const { cvData } = useCV();
 
     const pubs: CVPublicationItem[] = useMemo(() => {
         if (portfolioData?.papers && portfolioData.papers.length > 0) {
@@ -21,7 +23,7 @@ export const CVPublication: React.FC = () => {
             }));
         }
         return cvData.publications;
-    }, [portfolioData?.papers]);
+    }, [portfolioData?.papers, cvData.publications]);
 
     return (
         <section className="cv-section">

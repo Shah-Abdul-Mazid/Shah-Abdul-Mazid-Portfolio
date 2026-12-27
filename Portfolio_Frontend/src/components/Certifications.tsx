@@ -1,5 +1,6 @@
 import React from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
+import GradientTitle from './GradientTitle';
 import { CertificationSection } from './CertificationSection';
 
 interface CertificationsProps {
@@ -17,7 +18,7 @@ const Certifications: React.FC<CertificationsProps> = ({ addToRefs }) => {
           <span className="subtitle">{data.sections?.certifications?.subtitle || 'Certifications'}</span>
           <h2>
             {data.sections?.certifications?.title ? (
-              <span dangerouslySetInnerHTML={{ __html: data.sections.certifications.title.replace(/(\S+)$/, '<span class="gradient-text">$1</span>') }} />
+              <GradientTitle text={data.sections.certifications.title} />
             ) : (
               <>Licenses & <span className="gradient-text">Certifications</span></>
             )}

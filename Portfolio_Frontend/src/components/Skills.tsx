@@ -1,4 +1,5 @@
 import { usePortfolio } from '../context/PortfolioContext';
+import GradientTitle from './GradientTitle';
 
 const Skills = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) => {
     const { data } = usePortfolio();
@@ -11,7 +12,7 @@ const Skills = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) 
                     <span className="subtitle">{data.sections?.skills?.subtitle || 'Technical Stack'}</span>
                     <h2>
                         {data.sections?.skills?.title ? (
-                            <span dangerouslySetInnerHTML={{ __html: data.sections.skills.title.replace(/(\S+)$/, '<span class="gradient-text">$1</span>') }} />
+                            <GradientTitle text={data.sections.skills.title} />
                         ) : (
                             <>Core <span className="gradient-text">Expertise</span></>
                         )}

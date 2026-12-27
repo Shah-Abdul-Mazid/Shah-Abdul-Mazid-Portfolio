@@ -1,4 +1,5 @@
 import { usePortfolio, resolveUrl } from '../context/PortfolioContext';
+import GradientTitle from './GradientTitle';
 import avtarImg from '../assets/avtar.webp';
 
 import { SCHOLAR_URL, ORCID_URL, RESEARCHGATE_URL, GITHUB_URL } from '../constants/researchLinks';
@@ -27,7 +28,7 @@ const About = ({ addToRefs }: { addToRefs: (el: HTMLElement | null) => void }) =
                     <span className="subtitle">{data.sections?.about?.subtitle || 'About Me'}</span>
                     <h2 className="about-title">
                         {data.sections?.about?.title ? (
-                            <span dangerouslySetInnerHTML={{ __html: data.sections.about.title.replace(/(\S+)$/, '<span class="gradient-text">$1</span>') }} />
+                            <GradientTitle text={data.sections.about.title} />
                         ) : (
                             <>A Digital Craftsman with a <span className="gradient-text">Passion</span></>
                         )}

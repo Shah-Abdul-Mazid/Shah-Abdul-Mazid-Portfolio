@@ -1,8 +1,10 @@
-﻿import React from 'react';
-import { atsCvData } from '../../../data/atsCvData';
+﻿import React, { useMemo } from 'react';
+import { useCV, toAtsCvData } from '../../../context/CVContext';
 import './ats-cv.css';
 
 export const ATSCV: React.FC = () => {
+    const { cvData } = useCV();
+    const atsCvData = useMemo(() => toAtsCvData(cvData), [cvData]);
     const { personal, summary, skills, experience, education, projects, publications, certifications, competitions, onlineProfiles, languages } = atsCvData;
 
     return (

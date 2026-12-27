@@ -1,7 +1,8 @@
 import { MapPin, Mail, Phone, Linkedin, Github, GraduationCap } from 'lucide-react';
-import { cvData } from '../../data/cvData';
+import { useCV } from '../../context/CVContext';
 
 export const CVHeader: React.FC = () => {
+    const { cvData } = useCV();
     const { personal } = cvData;
 
     return (

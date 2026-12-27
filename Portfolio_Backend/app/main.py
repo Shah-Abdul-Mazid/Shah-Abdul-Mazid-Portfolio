@@ -13,7 +13,7 @@ from fastapi.openapi.docs import (
 )
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 
-from app.api.v1.endpoints import admin, agent, analytics, messages, portfolio, upload
+from app.api.v1.endpoints import admin, agent, analytics, cv, messages, portfolio, upload
 from app.config import settings
 from app.db import close_mongo_connection, connect_to_mongo
 from app.middleware.security import SecurityMiddleware
@@ -46,10 +46,10 @@ for origin in env_origins:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
-    allow_origin_regex=r"https://.*-shah-abdul-mazid.*\.vercel\.app",
+    allow_origin_regex=r"https://shah-abdul-mazid(-[a-z0-9-]+)?\.vercel\.app",
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
-    allow_headers=["*"],
+    allow_headers=["Content-Type", "Authorization", "X-CSRF-Token", "X-Requested-With"],
     expose_headers=["Retry-After"],
 )
 
@@ -85,6 +85,7 @@ else:
 # --- 4. API ROUTING (Professional Modular Structure) ---
 # Each piece of your portfolio is now in its own dedicated file
 app.include_router(portfolio.router, prefix="/api/portfolio", tags=["Portfolio"])
+app.include_router(cv.router, prefix="/api/cv", tags=["CV"])
 app.include_router(admin.router, prefix="/api/admin", tags=["Admin Auth"])
 app.include_router(analytics.router, prefix="/api/analytics", tags=["Analytics"])
 app.include_router(messages.router, prefix="/api/messages", tags=["Messages"])
