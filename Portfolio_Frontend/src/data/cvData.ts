@@ -141,19 +141,21 @@ export const cvData: CVData = {
         avatarUrl: "/resume/FD-109767.jpg",
     },
     summary:
-        "AI/ML Engineer with a B.Sc. in Computer Science and Engineering from East West University, majoring in Intelligent Systems and Data Science. Experienced in Generative AI, LLMs, RAG, Machine Learning, Deep Learning, Computer Vision, and NLP. Skilled in building AI applications using Python, PyTorch, TensorFlow, FastAPI, Pinecone, OpenAI APIs, and AWS. Passionate about AI research and developing intelligent solutions for real-world problems.",
+        // "AI/ML Engineer with a B.Sc. in Computer Science and Engineering from East West University, majoring in Intelligent Systems and Data Science. Experienced in Generative AI, LLMs, RAG, Machine Learning, Deep Learning, Computer Vision, and NLP. Skilled in building AI applications using Python, PyTorch, TensorFlow, FastAPI, Pinecone, OpenAI APIs, and AWS. Passionate about AI research and developing intelligent solutions for real-world problems.",
+        "Computer Science and Engineering graduate from East West University, specializing in Intelligent Systems and Data Science, with experience in Python programming, backend development, full-stack web applications, REST APIs, and workflow automation. Skilled in Python, Django, FastAPI, HTML, CSS, JavaScript, and database management. Experienced in API integration, application debugging, system monitoring, performance optimization, and cloud deployment. Strong problem-solving and programming fundamentals, with additional expertise in AI-powered applications and intelligent automation. Seeking to contribute to scalable web-based systems while growing as a Python and Django Developer.",
     skills: [
         { category: "Languages", items: ["Python", "Java", "C/C++", "JavaScript", "TypeScript", "SQL"] },
-        { category: "AI / ML", items: ["Machine Learning", "Deep Learning", "Transfer Learning", "Model Evaluation", "Data Preprocessing"] },
-        { category: "Generative AI", items: ["Generative AI", "LLMs", "RAG", "Prompt Engineering", "AI Agents", "Agentic AI", "Multi-Agent Systems"] },
+        { category: "AI / ML", items: ["Machine Learning", "Deep Learning", "Transfer Learning", "Recommendation Systems", "Model Evaluation", "Data Preprocessing"] },
+        { category: "Generative AI", items: ["Generative AI", "LLMs", "Large Language Models", "RAG", "Retrieval-Augmented Generation", "Prompt Engineering", "AI Agents", "Agentic AI", "Multi-Agent AI", "Multi-Agent Systems", "OpenAI API", "Llama 2"] },
         { category: "NLP", items: ["Natural Language Processing", "Semantic Search", "Vector Search", "Embeddings", "Sentence Transformers", "Document Q&A", "AI Chatbots"] },
-        { category: "Computer Vision", items: ["Object Detection", "Image Classification", "Medical Imaging", "YOLO", "OpenCV", "Grad-CAM", "CBAM Attention"] },
-        { category: "Frameworks", items: ["PyTorch", "TensorFlow", "Keras", "Scikit-learn", "NumPy", "Pandas", "Matplotlib", "Plotly"] },
-        { category: "Backend", items: ["FastAPI", "REST APIs", "JWT Authentication", "API Integration", "PDF Processing"] },
+        { category: "Computer Vision", items: ["Computer Vision", "Object Detection", "Image Classification", "Medical Imaging", "YOLO", "OpenCV", "Grad-CAM", "CBAM Attention"] },
+        { category: "Frameworks", items: ["PyTorch", "TensorFlow", "Keras", "Scikit-learn", "Django", "NumPy", "Pandas", "Matplotlib", "Plotly"] },
+        { category: "Backend", items: ["FastAPI", "REST API", "REST APIs", "JWT Authentication", "API Integration", "PDF Processing"] },
         { category: "Frontend", items: ["React", "Next.js", "Streamlit", "Gradio"] },
         { category: "Databases", items: ["Pinecone", "Vector Databases", "MongoDB", "MySQL", "SQLite"] },
         { category: "Cloud / DevOps", items: ["AWS", "EC2", "Docker", "PM2", "Git", "GitHub"] },
-        { category: "Automation", items: ["n8n", "Workflow Automation", "API Integration"] },
+        { category: "Automation", items: ["n8n", "Workflow Automation", "Email Automation", "Stripe API", "API Integration"] },
+        { category: "Research & Documentation", items: ["Research", "Academic Writing", "LaTeX"] },
     ],
     education: [
         {

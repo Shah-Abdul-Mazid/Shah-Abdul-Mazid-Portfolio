@@ -37,7 +37,6 @@ export interface VisualCvData {
     researchInterests: string[];
     careerFocus: string[];
     toolsAndPlatforms: VisualCvSkill[];
-    achievements: string[];
     keyAchievements: VisualCvAchievement[];
     highlights: VisualCvHighlight[];
     experience: VisualCvExperience[];
@@ -64,7 +63,6 @@ export const visualCvData: VisualCvData = {
     researchInterests: cvData.researchInterests,
     careerFocus: cvData.careerFocus,
     toolsAndPlatforms: cvData.toolsAndPlatforms,
-    achievements: cvData.achievements,
     keyAchievements: cvData.keyAchievements,
     highlights: cvData.highlights,
     experience: cvData.experience,
