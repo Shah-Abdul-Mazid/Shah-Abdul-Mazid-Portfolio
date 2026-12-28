@@ -2,7 +2,6 @@
 import { MapPin, Mail, Phone, Linkedin, Github, GraduationCap, Globe } from 'lucide-react';
 import { useCV, toVisualCvData } from '../../../context/CVContext';
 import { usePortfolio } from '../../../context/PortfolioContext';
-import { getUpdatedAchievements } from '../../../utils/buildAchievements';
 import './visual-cv.css';
 
 const OrcidIcon: React.FC<{ size?: number }> = ({ size = 10 }) => (
@@ -76,18 +75,8 @@ export const VisualCV: React.FC = () => {
     const displayedPublications = useMemo(() => dynamicPublications.slice(0, 2), [dynamicPublications]);
     const remainingPubCount = dynamicPublications.length - displayedPublications.length;
 
-    /* Dynamic achievements preserving structured labels */
-    const dynamicKeyAchievements = useMemo(() => {
-        const updatedStrings = getUpdatedAchievements(
-            portfolioData?.papers,
-            portfolioData?.certifications,
-            keyAchievements.map(item => item.text)
-        );
-        return keyAchievements.map((item, idx) => ({
-            label: item.label,
-            text: updatedStrings[idx] ?? item.text,
-        }));
-    }, [portfolioData?.papers, portfolioData?.certifications, keyAchievements]);
+    /* Use live keyAchievements directly so Admin CV edits are never overwritten */
+    const dynamicKeyAchievements = keyAchievements;
 
     /* Split projects on Page 2: 1 in Left Column (matching PDF), 4 in Right Column */
     const leftProjects = useMemo(() => projects.slice(0, 1), [projects]);

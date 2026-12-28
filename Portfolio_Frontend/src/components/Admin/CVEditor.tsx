@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useCV } from '../../context/CVContext';
 import type { CVData } from '../../data/cvData';
 import { cvDataSchema } from '../../schemas/cvSchema';
-import { Save, Plus, Trash2, ArrowUp, ArrowDown, Code, FileText, CheckCircle2, AlertCircle, RotateCcw, Clock } from 'lucide-react';
+import { Save, Plus, Trash2, ArrowUp, ArrowDown, Code, FileText, CheckCircle2, AlertCircle, RotateCcw, Clock, ExternalLink } from 'lucide-react';
 
 type EditorSubTab =
     | 'personal'
@@ -152,7 +152,16 @@ export const CVEditor: React.FC = () => {
                         </div>
                     )}
                 </div>
-                <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <a
+                        href="/resume/visual"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-secondary"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+                    >
+                        <ExternalLink size={14} /> Preview Visual CV
+                    </a>
                     <button type="button" onClick={() => refreshCV()} className="btn btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                         <RotateCcw size={14} /> Reload
                     </button>
@@ -262,6 +271,16 @@ export const CVEditor: React.FC = () => {
                             <div className="form-group w-50">
                                 <label>Google Scholar URL</label>
                                 <input type="url" value={draft.personal.scholar || ''} onChange={e => setDraft({ ...draft, personal: { ...draft.personal, scholar: e.target.value } })} />
+                            </div>
+                        </div>
+                        <div className="flex-group">
+                            <div className="form-group w-50">
+                                <label>ORCID URL</label>
+                                <input type="url" value={draft.personal.orcid || ''} onChange={e => setDraft({ ...draft, personal: { ...draft.personal, orcid: e.target.value } })} />
+                            </div>
+                            <div className="form-group w-50">
+                                <label>ResearchGate URL</label>
+                                <input type="url" value={draft.personal.researchgate || ''} onChange={e => setDraft({ ...draft, personal: { ...draft.personal, researchgate: e.target.value } })} />
                             </div>
                         </div>
                         <div className="form-group">
@@ -594,6 +613,76 @@ export const CVEditor: React.FC = () => {
                             </div>
                         ))}
                     </div>
+
+                    <div className="form-section">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+                            <h4 className="section-label" style={{ margin: 0 }}>Memberships ({draft.memberships.length})</h4>
+                            <button
+                                type="button"
+                                className="btn btn-secondary"
+                                onClick={() => setDraft({ ...draft, memberships: [...draft.memberships, { title: '', organization: '', location: '', period: '', description: '' }] })}
+                            >
+                                <Plus size={14} /> Add Membership
+                            </button>
+                        </div>
+                        {draft.memberships.map((mem, idx) => (
+                            <div key={idx} className="dashboard-card" style={{ marginBottom: '12px', padding: '16px' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#94a3b8' }}>Membership #{idx + 1}</span>
+                                    <ReorderControls
+                                        index={idx}
+                                        length={draft.memberships.length}
+                                        onMove={dir => setDraft({ ...draft, memberships: moveItem(draft.memberships, idx, dir) })}
+                                        onDelete={() => setDraft({ ...draft, memberships: draft.memberships.filter((_, i) => i !== idx) })}
+                                    />
+                                </div>
+                                <div className="flex-group">
+                                    <div className="form-group w-50">
+                                        <label>Title</label>
+                                        <input type="text" value={mem.title} onChange={e => {
+                                            const next = [...draft.memberships];
+                                            next[idx] = { ...next[idx], title: e.target.value };
+                                            setDraft({ ...draft, memberships: next });
+                                        }} />
+                                    </div>
+                                    <div className="form-group w-50">
+                                        <label>Organization</label>
+                                        <input type="text" value={mem.organization} onChange={e => {
+                                            const next = [...draft.memberships];
+                                            next[idx] = { ...next[idx], organization: e.target.value };
+                                            setDraft({ ...draft, memberships: next });
+                                        }} />
+                                    </div>
+                                </div>
+                                <div className="flex-group">
+                                    <div className="form-group w-50">
+                                        <label>Location</label>
+                                        <input type="text" value={mem.location} onChange={e => {
+                                            const next = [...draft.memberships];
+                                            next[idx] = { ...next[idx], location: e.target.value };
+                                            setDraft({ ...draft, memberships: next });
+                                        }} />
+                                    </div>
+                                    <div className="form-group w-50">
+                                        <label>Period</label>
+                                        <input type="text" value={mem.period} onChange={e => {
+                                            const next = [...draft.memberships];
+                                            next[idx] = { ...next[idx], period: e.target.value };
+                                            setDraft({ ...draft, memberships: next });
+                                        }} />
+                                    </div>
+                                </div>
+                                <div className="form-group">
+                                    <label>Description</label>
+                                    <textarea rows={2} value={mem.description} onChange={e => {
+                                        const next = [...draft.memberships];
+                                        next[idx] = { ...next[idx], description: e.target.value };
+                                        setDraft({ ...draft, memberships: next });
+                                    }} />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             )}
 
@@ -760,6 +849,53 @@ export const CVEditor: React.FC = () => {
                             value={draft.certifications.join('\n')}
                             onChange={e => setDraft({ ...draft, certifications: e.target.value.split('\n').map(s => s.trim()).filter(Boolean) })}
                         />
+                    </div>
+
+                    <div className="form-section">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+                            <h4 className="section-label" style={{ margin: 0 }}>Competitions &amp; Olympiads ({draft.competitions.length})</h4>
+                            <button
+                                type="button"
+                                className="btn btn-secondary"
+                                onClick={() => setDraft({ ...draft, competitions: [...draft.competitions, { title: '', organizer: '', year: '' }] })}
+                            >
+                                <Plus size={14} /> Add Competition
+                            </button>
+                        </div>
+                        {draft.competitions.map((comp, idx) => (
+                            <div key={idx} className="flex-group" style={{ alignItems: 'flex-end', marginBottom: '10px' }}>
+                                <div className="form-group" style={{ flex: 2 }}>
+                                    <label>Title</label>
+                                    <input type="text" value={comp.title} onChange={e => {
+                                        const next = [...draft.competitions];
+                                        next[idx] = { ...next[idx], title: e.target.value };
+                                        setDraft({ ...draft, competitions: next });
+                                    }} />
+                                </div>
+                                <div className="form-group" style={{ flex: 2 }}>
+                                    <label>Organizer</label>
+                                    <input type="text" value={comp.organizer} onChange={e => {
+                                        const next = [...draft.competitions];
+                                        next[idx] = { ...next[idx], organizer: e.target.value };
+                                        setDraft({ ...draft, competitions: next });
+                                    }} />
+                                </div>
+                                <div className="form-group" style={{ flex: 1 }}>
+                                    <label>Year</label>
+                                    <input type="text" value={comp.year} onChange={e => {
+                                        const next = [...draft.competitions];
+                                        next[idx] = { ...next[idx], year: e.target.value };
+                                        setDraft({ ...draft, competitions: next });
+                                    }} />
+                                </div>
+                                <ReorderControls
+                                    index={idx}
+                                    length={draft.competitions.length}
+                                    onMove={dir => setDraft({ ...draft, competitions: moveItem(draft.competitions, idx, dir) })}
+                                    onDelete={() => setDraft({ ...draft, competitions: draft.competitions.filter((_, i) => i !== idx) })}
+                                />
+                            </div>
+                        ))}
                     </div>
 
                     <div className="form-section">
